@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My page</title>
+  <link rel="stylesheet" href="../dist/platinum.css">
+  <script src="../dist/platinum.js" defer></script>
+</head>
+<body class="pt">
+
+  <nav class="pt-menubar">
+    <div class="pt-menu"><button type="button" class="pt-logo" aria-label="Platinum Menu">Platinum</button>
+      <ul class="pt-menu-list">
+        <li><button type="button" data-action="about">About Platinum UI</button></li>
+      </ul>
+    </div>
+    <div class="pt-menu"><button type="button">File</button>
+      <ul class="pt-menu-list">
+        <li><button type="button" data-action="about">About…</button></li>
+      </ul>
+    </div>
+    <div class="pt-menubar-extras"><span class="pt-clock"></span></div>
+  </nav>
+
+  <main class="pt-container">
+    <div class="pt-grid">
+
+      <section class="pt-window">
+        <h2 class="pt-titlebar">Contact</h2>
+        <form class="pt-stack">
+          <label>Name: <input class="pt-field" name="nombre"></label>
+          <label><input type="checkbox" class="pt-check" name="avisos">Receive notices</label>
+          <button type="button" class="pt-button is-default" data-pt-open="about">Send</button>
+        </form>
+      </section>
+
+      <section class="pt-window" data-shade>
+        <h2 class="pt-titlebar">Sections</h2>
+        <div class="pt-tabs">
+          <div data-title="One">Content of the first tab.</div>
+          <div data-title="Two">Content of the second tab.</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <dialog id="about" class="pt-dialog">
+    <form method="dialog">
+      <div class="pt-alert-body">
+        <span class="pt-alert-icon" data-kind="note" aria-hidden="true"></span>
+        <p>Made with Platinum UI.</p>
+      </div>
+      <div class="pt-dialog-actions"><button class="pt-button is-default" autofocus>OK</button></div>
+    </form>
+  </dialog>
+
+</body>
+</html>

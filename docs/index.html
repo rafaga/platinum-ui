@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platinum UI: documentation</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="../dist/platinum.css">
+  <style>
+    /* reader styles: plain text; the library is only used in the previews */
+    html { scroll-padding-top: 16px; }
+    body { margin: 0; background: #fff; color: #1c1c1e; font: 16px/1.6 system-ui, sans-serif; }
+    .doc-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+    .doc-sidebar { position: sticky; top: 0; z-index: 2000; box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; padding: 16px 12px; background: #f4f4f5; border-right: 1px solid #ddd; }
+    .doc-brand { display: flex; align-items: center; gap: 8px; margin: 0 8px 12px; font-weight: 600; }
+    .doc-logo { display: block; width: 32px; height: 32px; image-rendering: pixelated; }
+    h1 .doc-logo { display: inline-block; width: 64px; height: 64px; margin-right: 12px; vertical-align: middle; }
+    .doc-nav { display: flex; flex-direction: column; min-height: 0; gap: 8px; }
+    .doc-search { box-sizing: border-box; width: 100%; padding: 6px 8px; font: inherit; font-size: 14px; border: 1px solid #bbb; border-radius: 6px; }
+    .doc-topics { min-height: 0; overflow: auto; font-size: 14px; line-height: 1.4; }
+    .doc-topics h2 { margin: 16px 8px 4px; font-size: 12px; color: #6b6b70; text-transform: uppercase; letter-spacing: .05em; }
+    .doc-topics ul { margin: 0; padding: 0; list-style: none; }
+    .doc-topics a { display: block; padding: 5px 8px; border-radius: 6px; color: inherit; text-decoration: none; }
+    .doc-topics a:hover { background: #e6e6e9; }
+    .doc-topics a[aria-current] { background: #333399; color: #fff; }
+    .doc-topics [hidden], .doc-empty[hidden] { display: none; }
+    .doc-empty { margin: 8px; }
+    .doc-toggle { display: none; font: inherit; font-size: 14px; padding: 4px 12px; background: #fff; border: 1px solid #bbb; border-radius: 6px; }
+    main { box-sizing: border-box; width: 100%; max-width: 820px; min-width: 0; padding: 24px 32px 64px; }
+    main h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+    main section > h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+    main section { padding: 32px 0; border-top: 1px solid #e4e4e7; }
+    main section > p, main section > ul { margin: 0 0 12px; }
+    main a { color: #333399; }
+    main code { font-family: ui-monospace, Consolas, monospace; font-size: .875em; }
+    main section > p code, main section > ul code, #section-start code { padding: 1px 4px; background: #f4f4f5; border-radius: 4px; }
+    .doc-demo { margin: 0; padding: 20px 16px; background: #ddd; border: 1px solid #c9c9cc; border-radius: 8px 8px 0 0; }
+    .doc-demo > p:only-child { margin: 0; }
+    .doc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .doc-swatch { display: flex; align-items: flex-end; height: 72px; padding: 4px; border: 1px solid #888; border-radius: 4px; image-rendering: pixelated; font-size: 0; }
+    .doc-swatch::after { content: attr(title); padding: 1px 6px; border-radius: 3px; background: #fff; color: #111; font: 600 12px/1.4 system-ui, sans-serif; }
+    .doc-code { margin: 0 0 16px; padding: 12px 16px; overflow: auto; background: #f7f7f8; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 13px; line-height: 1.5; user-select: text; tab-size: 2; }
+    .doc-code code { font-size: inherit; }
+    .doc-demo + .doc-code { border-top: 0; border-radius: 0 0 8px 8px; }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 56px; }
+      .doc-layout { display: block; }
+      .doc-sidebar { height: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid #ddd; }
+      .doc-brand { margin: 0; }
+      .doc-toggle { margin-left: auto; }
+      .doc-toggle { display: inline-block; }
+      .doc-nav { display: none; max-height: 70vh; margin-top: 8px; }
+      .doc-sidebar.is-open .doc-nav { display: flex; }
+      main { padding: 16px 16px 48px; }
+      .doc-demo { padding: 16px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <div class="doc-brand"><img class="doc-logo" src="logo.svg" alt="">Platinum UI
+        <button type="button" class="doc-toggle" aria-expanded="false" aria-controls="doc-topics">Topics</button>
+      </div>
+      <nav id="doc-topics" class="doc-nav" aria-label="Topics">
+        <input type="search" class="doc-search" placeholder="Search topic or class" aria-label="Search topic or class">
+        <div class="doc-topics">
+          <ul><li><a href="#section-start">Start</a></li></ul>
+          <h2>Getting started</h2>
+          <ul>
+            <li><a href="#section-layout">Layout and text</a></li>
+            <li><a href="#section-backgrounds">Backgrounds</a></li>
+            <li><a href="#section-accent">Accent colors</a></li>
+            <li><a href="#section-shortcuts">Keyboard shortcuts</a></li>
+          </ul>
+          <h2>Controls</h2>
+          <ul>
+            <li><a href="#section-buttons">Buttons</a></li>
+            <li><a href="#section-bevel">Bevel buttons</a></li>
+            <li><a href="#section-forms">Forms</a></li>
+            <li><a href="#section-popup">Pop-up menu</a></li>
+            <li><a href="#section-sliders">Sliders</a></li>
+            <li><a href="#section-numbers">Arrows, date and activity</a></li>
+            <li><a href="#section-time">Time control</a></li>
+            <li><a href="#section-progress">Progress and slider</a></li>
+          </ul>
+          <h2>Menus</h2>
+          <ul>
+            <li><a href="#section-menus">Menu bar</a></li>
+            <li><a href="#section-context">Icons and context menu</a></li>
+            <li><a href="#section-popups">Pop-up slider, placard and drop target</a></li>
+          </ul>
+          <h2>Windows and dialogs</h2>
+          <ul>
+            <li><a href="#section-window">Window</a></li>
+            <li><a href="#section-modeless">Modeless dialog and disclosure triangle</a></li>
+            <li><a href="#section-dialogs">Dialogs and alerts</a></li>
+            <li><a href="#section-palettes">Palettes and control strip</a></li>
+            <li><a href="#section-tabs">Tabs</a></li>
+            <li><a href="#section-groups">Group boxes</a></li>
+            <li><a href="#section-frames">Frames</a></li>
+          </ul>
+          <h2>Lists and data</h2>
+          <ul>
+            <li><a href="#section-lists">List and scroll bars</a></li>
+            <li><a href="#section-selection">Selectable list</a></li>
+            <li><a href="#section-table">Sortable table</a></li>
+            <li><a href="#section-header">Window header and list view</a></li>
+          </ul>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="../examples/starter.html" data-external>Basic page</a></li>
+            <li><a href="../examples/desktop.html" data-external>Desktop</a></li>
+            <li><a href="../examples/control-panel.html" data-external>Control panels</a></li>
+            <li><a href="../examples/extras.html" data-external>Manual pieces</a></li>
+          </ul>
+          <p class="doc-empty" hidden>No results.</p>
+        </div>
+      </nav>
+    </aside>
+    <main>
+    <section id="section-start" style="border:0; padding-top:0">
+      <h1><img class="doc-logo" src="logo.svg" alt="">Platinum UI</h1>
+      <p>Mac OS 8 style components for web pages. Copy the <code>dist</code> folder and add these lines:</p>
+      <pre class="doc-code">&lt;link rel="stylesheet" href="platinum.css">
+&lt;script src="platinum.js" defer>&lt;/script>
+
+&lt;body class="pt">  &lt;!-- or "pt-desktop" for a desktop --></pre>
+      <p>Each topic shows a <strong>preview</strong> and, below it, the <strong>code</strong> that produces it.</p>
+      <p>Complete examples: <a href="../examples/starter.html">basic page</a>, <a href="../examples/desktop.html">desktop</a>, <a href="../examples/control-panel.html">control panels</a> and <a href="../examples/extras.html">the rest of the manual pieces</a>.</p>
+    </section>
+    <section id="section-layout">
+      <h2>Layout and text</h2>
+      <p><code>pt-form</code> aligns labels to the right; <code>pt-buttons</code> (<code>is-column</code>) and <code>pt-choices</code> apply the manual's spacing. Text: <code>pt-text</code> (<code>is-disabled</code>), <code>pt-small</code>, <code>pt-emphasized</code>.</p>
+      <div class="doc-demo pt">
+<div class="pt-form">
+  <label for="d-name">Name:</label><input id="d-name" class="pt-field">
+  <label for="d-password">Password:</label><input id="d-password" class="pt-field" type="password">
+</div>
+<div class="pt-choices">
+  <label><input type="checkbox" class="pt-check" checked>Check mark</label>
+  <label><input type="checkbox" class="pt-check is-x" checked>X mark</label>
+</div>
+<hr class="pt-separator">
+<p class="pt-small pt-emphasized">Small heading</p>
+<p class="pt-small">Explanation in the small font.</p>
+<div class="pt-notice"><span class="pt-alert-icon" data-kind="caution"></span><span class="pt-small">Takes effect on restart.</span></div>
+      </div>
+    </section>
+
+    <section id="section-backgrounds">
+      <h2>Backgrounds</h2>
+      <p>The library includes 28 original backgrounds in <code>dist/patterns</code>. The default, <code>lavender</code>, is already embedded in <code>platinum.css</code>. To use another one, change the variable <code>--pt-pattern</code>.</p>
+      <div class="doc-demo doc-swatches">
+<span class="doc-swatch" style="background-image:url(../dist/patterns/lavender.png)" title="lavender">lavender</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/pink.png)" title="pink">pink</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/green.png)" title="green">green</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/amber.png)" title="amber">amber</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/blue.png)" title="blue">blue</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/gray.png)" title="gray">gray</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/paper.png)" title="paper">paper</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/dots.png)" title="dots">dots</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/tartan.png)" title="tartan">tartan</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/stars.png)" title="stars">stars</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/bubbles.png)" title="bubbles">bubbles</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/weave.png)" title="weave">weave</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/waves.png)" title="waves">waves</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/grid.png)" title="grid">grid</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/turquoise.png)" title="turquoise">turquoise</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/coral.png)" title="coral">coral</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/violet.png)" title="violet">violet</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/sand.png)" title="sand">sand</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/plum.png)" title="plum">plum</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/olive.png)" title="olive">olive</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/stripes.png)" title="stripes">stripes</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/brick.png)" title="brick">brick</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/checker.png)" title="checker">checker</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/diamonds.png)" title="diamonds">diamonds</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/zigzag.png)" title="zigzag">zigzag</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/granite.png)" title="granite">granite</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/linen.png)" title="linen">linen</span>
+<span class="doc-swatch" style="background-image:url(../dist/patterns/scales.png)" title="scales">scales</span>
+      </div>
+      <pre class="doc-code"><code>:root { --pt-pattern: url("patterns/pink.png"); }</code></pre>
+    </section>
+
+    <section id="section-accent">
+      <h2>Accent colors</h2>
+      <p><code>data-set-accent</code> changes the color; you can also set <code>data-pt-accent="green"</code> on <code>&lt;html></code>. Values: <code>blue</code>, <code>green</code>, <code>red</code>, <code>gold</code>, <code>gray</code> and empty (lavender).</p>
+      <div class="doc-demo pt">
+<div class="pt-buttons">
+  <button type="button" class="pt-button" data-set-accent="">Lavender</button>
+  <button type="button" class="pt-button" data-set-accent="green">Green</button>
+  <button type="button" class="pt-button" data-set-accent="red">Red</button>
+</div>
+<input type="range" class="pt-slider" aria-label="Sample">
+<progress class="pt-progress" value="60" max="100"></progress>
+      </div>
+      <p><code>data-set-highlight</code> (or <code>data-pt-highlight</code>) chooses the color of selected text and rows: <code>yellow</code>, <code>green</code>, <code>blue</code>, <code>pink</code>, <code>lavender</code>, <code>gray</code> and empty (the accent color).</p>
+      <div class="doc-demo pt">
+<p><button type="button" class="pt-button" data-set-highlight="yellow">Highlight in yellow</button> <button type="button" class="pt-button" data-set-highlight="">Remove</button> <input class="pt-field" value="Select this text" aria-label="Sample"></p>
+      </div>
+    </section>
+
+    <section id="section-shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <p>In a menu, <code>data-shortcut="Control+Shift+KeyK"</code> assigns the combination and displays it. <code>pt-shortcut</code> lets the user change it (<code>data-value</code>, <code>data-label</code>, <code>data-for</code>). The browser reserves some combinations, such as Ctrl+W.</p>
+      <div class="doc-demo pt">
+<div class="pt-row"><span>Connection:</span>
+  <span class="pt-shortcut" data-value="Control+KeyE" data-label="Connection"></span>
+</div>
+      </div>
+    </section>
+
+    <section id="section-buttons">
+      <h2>Buttons</h2>
+      <p>Use <code>is-default</code> for the main button.</p>
+      <div class="doc-demo pt">
+<div class="pt-row">
+  <button type="button" class="pt-button">Cancel</button>
+  <button type="button" class="pt-button is-default">OK</button>
+  <button type="button" class="pt-button" disabled>Help</button>
+  <button type="button" class="pt-bevel">★</button>
+</div>
+      </div>
+    </section>
+
+    <section id="section-bevel">
+      <h2>Bevel buttons</h2>
+      <p>Sizes <code>is-medium</code> and <code>is-large</code>; <code>pt-toggles</code> (checkboxes), <code>pt-segmented</code> (radios) and <code>pt-bevel-menu</code>.</p>
+      <div class="doc-demo pt">
+<div class="pt-row">
+  <span class="pt-toggles"><button type="button" class="pt-bevel">N</button><button type="button" class="pt-bevel" aria-pressed="mixed">C</button></span>
+  <span class="pt-segmented"><button type="button" class="pt-bevel is-medium">⇤</button><button type="button" class="pt-bevel is-medium">⇥</button></span>
+  <span class="pt-bevel-menu"><button type="button" class="pt-bevel is-large">Font</button>
+    <ul class="pt-menu-list"><li><button type="button">Chicago</button></li></ul>
+  </span>
+</div>
+      </div>
+    </section>
+
+    <section id="section-forms">
+      <h2>Forms</h2>
+      <p>Checkboxes, radios, fields and groups.</p>
+      <div class="doc-demo pt">
+<fieldset class="pt-group">
+  <legend>Options</legend>
+  <div class="pt-row">
+    <label><input type="checkbox" class="pt-check" checked>Enabled</label>
+    <label><input type="radio" class="pt-radio" name="r" checked>One</label>
+    <label><input type="radio" class="pt-radio" name="r">Two</label>
+  </div>
+  <label>Name: <input class="pt-field" value="Untitled"></label>
+</fieldset>
+      </div>
+    </section>
+
+    <section id="section-popup">
+      <h2>Pop-up menu</h2>
+      <p>Emits <code>pt-select</code> with the chosen text.</p>
+      <div class="doc-demo pt">
+<div class="pt-popup">
+  <button type="button" class="pt-button">Medium</button>
+  <ul class="pt-menu-list">
+    <li><button type="button" aria-checked="false">Small</button></li>
+    <li><button type="button" aria-checked="true">Medium</button></li>
+    <li><button type="button" aria-checked="false">Large</button></li>
+  </ul>
+</div>
+      </div>
+    </section>
+
+    <section id="section-sliders">
+      <h2>Sliders</h2>
+      <p>Variants: <code>is-vertical</code>, <code>is-plain</code>, <code>is-up</code>. While dragging a ghost indicator is shown and the value changes on release; with <code>data-live</code> it changes while dragging.</p>
+      <div class="doc-demo pt">
+<div class="pt-row">
+  <input type="range" class="pt-slider is-vertical" aria-label="Volume">
+  <input type="range" class="pt-slider is-plain" aria-label="Tone" style="width:200px">
+  <input type="range" class="pt-slider is-up" aria-label="Brightness" style="width:200px">
+</div>
+      </div>
+    </section>
+
+    <section id="section-numbers">
+      <h2>Arrows, date and activity</h2>
+      <p>The arrows and date fields are generated automatically.</p>
+      <div class="doc-demo pt">
+<div class="pt-row">
+  <span class="pt-stepper"><input type="number" class="pt-field" value="1" min="1" max="9" aria-label="Copies"></span>
+  <span class="pt-date"></span>
+  <span class="pt-spinner" role="status" aria-label="Working"></span>
+</div>
+      </div>
+    </section>
+
+    <section id="section-time">
+      <h2>Time control</h2>
+      <p><code>data-value</code> sets the initial value and <code>data-readonly</code> makes it read-only. Emits <code>pt-change</code>.</p>
+      <div class="doc-demo pt">
+<div class="pt-row">
+  <span class="pt-time" data-value="13:45:00"></span>
+  <span class="pt-date" data-value="2026-12-03" data-readonly></span>
+</div>
+      </div>
+    </section>
+
+    <section id="section-progress">
+      <h2>Progress and slider</h2>
+      <p>Without <code>value</code>, the bar is indeterminate.</p>
+      <div class="doc-demo pt">
+<div class="pt-stack" style="align-items:stretch">
+  <progress class="pt-progress" value="60" max="100"></progress>
+  <progress class="pt-progress" aria-label="Working"></progress>
+  <input type="range" class="pt-slider" aria-label="Level">
+</div>
+      </div>
+    </section>
+
+    <section id="section-menus">
+      <h2>Menu bar</h2>
+      <p><code>data-action</code> with the id of a dialog or window opens it. <code>pt-logo</code> on the first menu button shows the library's peach; change it with <code>--pt-logo</code>.</p>
+      <div class="doc-demo pt">
+<nav class="pt-menubar">
+  <div class="pt-menu"><button type="button" class="pt-logo" aria-label="Platinum Menu">Platinum</button>
+    <ul class="pt-menu-list"><li><button type="button" data-action="notice">About Platinum UI</button></li></ul>
+  </div>
+  <div class="pt-menu"><button type="button">File</button>
+    <ul class="pt-menu-list">
+      <li><button type="button" data-action="notice">Show notice</button></li>
+      <li><hr></li>
+      <li class="pt-submenu"><button type="button">Recent</button>
+        <ul class="pt-menu-list"><li><button type="button">Report</button></li></ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+      </div>
+    </section>
+
+    <section id="section-context">
+      <h2>Icons and context menu</h2>
+      <p>Right-click or Ctrl+click. “Help” shows the text of <code>data-help</code>.</p>
+      <div class="doc-demo pt">
+<button type="button" class="pt-icon" data-kind="folder" data-context="icon-menu" data-help="A folder."><span>Folder</span></button>
+<ul id="icon-menu" class="pt-menu-list pt-context" hidden>
+  <li><button type="button" data-action="help">Help</button></li>
+</ul>
+      </div>
+    </section>
+
+    <section id="section-popups">
+      <h2>Pop-up slider, placard and drop target</h2>
+      <ul>
+        <li><code>pt-bevel-slider</code>: button that opens a slider.</li>
+        <li><code>pt-popup pt-placard</code>: menu in the placard.</li>
+        <li><code>data-drop</code> on a box: accepts <code>draggable</code> with <code>data-kind</code>.</li>
+        <li><code>pt-labeled</code>, inside <code>pt-toolbar</code>: label under each control.</li>
+        <li><code>pt-grow</code>: the content fills the window height.</li>
+      </ul>
+      <div class="doc-demo pt">
+<div class="pt-toolbar">
+  <span class="pt-bevel-slider"><button type="button" class="pt-bevel is-medium">Volume</button><input type="range" class="pt-slider is-vertical is-plain" data-live aria-label="Volume"></span>
+  <span class="pt-bevel-menu is-large-arrow"><button type="button" class="pt-bevel is-medium">Shape</button>
+    <ul class="pt-menu-list"><li><button type="button">Lasso</button></li></ul></span>
+  <span class="pt-popup pt-placard"><button type="button">100%</button>
+    <ul class="pt-menu-list"><li><button type="button" aria-checked="true">100%</button></li><li><button type="button" aria-checked="false">200%</button></li></ul></span>
+  <span class="pt-separator is-vertical"></span>
+  <span class="pt-file" data-kind="doc" draggable="true"><span>Drag me</span></span>
+  <button type="button" class="pt-well" data-kind="folder" data-drop aria-label="Target"></button>
+</div>
+      </div>
+    </section>
+
+    <section id="section-window">
+      <h2>Window</h2>
+      <p>The title and the content are enough. On a regular page the boxes are requested with <code>data-close</code> and <code>data-shade</code>.</p>
+      <div class="doc-demo pt">
+<div class="pt-window" data-close data-shade>
+  <h2 class="pt-titlebar">My window</h2>
+  <p>Window content.</p>
+</div>
+      </div>
+    </section>
+
+    <section id="section-modeless">
+      <h2>Modeless dialog and disclosure triangle</h2>
+      <p><code>pt-window is-dialog</code>: no zoom or size box.</p>
+      <div class="doc-demo pt">
+<div class="pt-window is-dialog" data-close data-shade>
+  <h2 class="pt-titlebar">Information</h2>
+  <details class="pt-disclosure">
+    <summary>More data</summary>
+    <p>Additional content.</p>
+  </details>
+</div>
+      </div>
+    </section>
+
+    <section id="section-dialogs">
+      <h2>Dialogs and alerts</h2>
+      <p>They open with <code>data-pt-open="id"</code>. Icons: <code>stop</code>, <code>caution</code>, <code>note</code>.</p>
+      <p><code>pt-dialog is-movable</code> adds a bar for dragging: <code>&lt;div class="pt-dialog-title">&lt;/div></code>, with a title or empty. Inside it supports <code>pt-tabs</code>.</p>
+      <p>To set the width of the content region use <code>style="--pt-content-width:402px"</code> instead of <code>width</code>. In modal and movable dialogs it excludes the bevels; in <code>pt-window is-dialog</code> (modeless) it includes the bevel inside the black line (figure 3-12).</p>
+      <div class="doc-demo pt">
+<button type="button" class="pt-button" data-pt-open="notice">Show notice</button>
+<dialog id="notice" class="pt-dialog" role="alertdialog">
+  <form method="dialog">
+    <div class="pt-alert-body">
+      <span class="pt-alert-icon" data-kind="caution" aria-hidden="true"></span>
+      <p>Are you sure you want to continue?</p>
+    </div>
+    <div class="pt-dialog-actions">
+      <button class="pt-button">Cancel</button>
+      <button class="pt-button is-default" autofocus>OK</button>
+    </div>
+  </form>
+</dialog>
+      </div>
+    </section>
+
+    <section id="section-palettes">
+      <h2>Palettes and control strip</h2>
+      <ul>
+        <li><code>pt-utility is-side</code>: title bar on the left; <code>is-titled</code> shows the title. They are used on a desktop.</li>
+        <li><code>pt-controlstrip</code>: control strip, fixed at the bottom left.</li>
+        <li><code>data-visible</code>: modules visible at once; the arrows scroll the rest.</li>
+      </ul>
+      <p>You can try them in <a href="../examples/extras.html">extras.html</a>.</p>
+      <pre class="doc-code">&lt;div class="pt-window pt-utility is-side" data-zoom="horizontal" data-title="Tools">
+  &lt;div class="pt-palette">&lt;button type="button" class="pt-bevel">A&lt;/button>&lt;/div>
+&lt;/div>
+
+&lt;div class="pt-controlstrip">
+  &lt;span class="pt-bevel-menu">&lt;button type="button" class="pt-bevel" data-kind="sound" aria-label="Sound">&lt;/button>
+    &lt;ul class="pt-menu-list">&lt;li>&lt;button type="button">High&lt;/button>&lt;/li>&lt;/ul>&lt;/span>
+&lt;/div></pre>
+    </section>
+
+    <section id="section-tabs">
+      <h2>Tabs</h2>
+      <p>Each child with <code>data-title</code> is a tab.</p>
+      <div class="doc-demo pt">
+<div class="pt-tabs">
+  <div data-title="Files">First panel.</div>
+  <div data-title="Text">Second panel.</div>
+</div>
+      </div>
+    </section>
+
+    <section id="section-groups">
+      <h2>Group boxes</h2>
+      <p>A checkbox in the legend turns the group on or off; <code>is-secondary</code> for nested groups; <code>data-mixed</code> for the mixed state.</p>
+      <div class="doc-demo pt">
+<fieldset class="pt-group">
+  <legend><label><input type="checkbox" class="pt-check" checked>Notices</label></legend>
+  <fieldset class="pt-group is-secondary">
+    <legend>Channels</legend>
+    <label><input type="checkbox" class="pt-check" data-mixed>Mail</label>
+  </fieldset>
+</fieldset>
+      </div>
+    </section>
+
+    <section id="section-frames">
+      <h2>Frames</h2>
+      <p><code>pt-frame</code> for custom fields and <code>pt-modeless-frame</code> for modeless dialogs.</p>
+      <div class="doc-demo pt">
+<div class="pt-frame">Editable text frame</div>
+<div class="pt-frame is-disabled">Disabled frame</div>
+<div class="pt-modeless-frame">Modeless dialog frame</div>
+      </div>
+    </section>
+
+    <section id="section-lists">
+      <h2>List and scroll bars</h2>
+      <p><code>data-scroll</code>: <code>x</code>, <code>and</code> or <code>both</code>.</p>
+      <div class="doc-demo pt">
+<div class="pt-scroller" data-scroll="y" style="height:90px">
+  <div class="pt-list">
+    <details open><summary>System Folder</summary>
+      <ul><li>Extensions</li><li>Preferences</li><li>Fonts</li><li>Control panels</li></ul>
+    </details>
+    <details><summary>Documents</summary><ul><li>Notes</li></ul></details>
+  </div>
+</div>
+      </div>
+    </section>
+
+    <section id="section-selection">
+      <h2>Selectable list</h2>
+      <p>Arrows, Home, End and type-to-select. With <code>data-pt-panes="id"</code> switches sections (also in pop-up menus).</p>
+      <div class="doc-demo pt">
+<div class="pt-split">
+  <ul class="pt-listbox" data-pt-panes="demo-sections" aria-label="Section">
+    <li data-pane="a">General</li>
+    <li data-pane="b">Network</li>
+  </ul>
+  <div id="demo-sections">
+    <div data-pane="a">General settings.</div>
+    <div data-pane="b">Network settings.</div>
+  </div>
+</div>
+      </div>
+    </section>
+
+    <section id="section-table">
+      <h2>Sortable table</h2>
+      <p>Add <code>is-sortable</code>.</p>
+      <div class="doc-demo pt">
+<table class="pt-table is-sortable">
+  <thead><tr><th>Name</th><th>Size</th></tr></thead>
+  <tbody>
+    <tr><td>Notes</td><td data-value="4">4 K</td></tr>
+    <tr><td>Report</td><td data-value="24">24 K</td></tr>
+  </tbody>
+</table>
+      </div>
+    </section>
+
+    <section id="section-header">
+      <h2>Window header and list view</h2>
+      <p><code>pt-header</code> describes the content (<code>is-list</code> for list view). In <code>pt-table is-outline</code> each row uses <code>data-level</code> and <code>data-folder</code>; Ctrl or ⌘ with the arrows opens and closes.</p>
+      <div class="doc-demo pt">
+<div class="pt-header">2 items, 493.7 MB available</div>
+<table class="pt-table is-outline is-selectable">
+  <thead><tr><th>Name</th><th>Modified</th></tr></thead>
+  <tbody>
+    <tr data-folder="open"><td>External</td><td>2026-06-14</td></tr>
+    <tr data-level="1"><td>Request</td><td>2026-06-10</td></tr>
+    <tr data-folder><td>Internal</td><td>2026-06-14</td></tr>
+    <tr data-level="1"><td>Memo</td><td>2026-06-13</td></tr>
+  </tbody>
+</table>
+      </div>
+    </section>
+    </main>
+  </div>
+  <script>
+    {
+      // the code is taken from the markup itself, before the library transforms it
+      class DocsExample {
+        constructor(demo) {
+          const code = document.createElement("code");
+          code.textContent = DocsExample.source(demo.innerHTML);
+          const block = document.createElement("pre");
+          block.className = "doc-code";
+          block.append(code);
+          demo.after(block);
+        }
+
+        static source(html) {
+          const lines = html.replace(/=""/g, "").split("\n").filter((line) => line.trim() !== "");
+          const indent = Math.min(...lines.map((line) => line.length - line.trimStart().length));
+          return lines.map((line) => line.slice(indent)).join("\n");
+        }
+      }
+
+      for (const demo of document.querySelectorAll(".doc-demo:not(.doc-swatches)")) new DocsExample(demo);
+    }
+  </script>
+  <script src="../dist/platinum.js"></script>
+  <script>
+    {
+      class DocsNav {
+        constructor(layout) {
+          this.sidebar = layout.querySelector(".doc-sidebar");
+          this.toggle = layout.querySelector(".doc-toggle");
+          this.search = layout.querySelector(".doc-search");
+          this.empty = layout.querySelector(".doc-empty");
+          this.links = [...layout.querySelectorAll(".doc-topics a")];
+          this.topics = this.links.filter((link) => !link.hasAttribute("data-external"));
+          this.sections = this.topics.map((link) => document.querySelector(link.getAttribute("href")));
+          // each topic's text is stored before the user interacts with the examples
+          this.index = this.links.map((link) => {
+            const section = link.hasAttribute("data-external") || link.hash === "#section-start" ? null : document.querySelector(link.getAttribute("href"));
+            return DocsNav.plain(`${link.textContent} ${section?.textContent ?? ""}`);
+          });
+          this.pinned = null;
+          this.search.addEventListener("input", this);
+          this.search.addEventListener("keydown", this);
+          this.sidebar.addEventListener("click", this);
+          window.addEventListener("scroll", this, { passive: true });
+          window.addEventListener("resize", this);
+          // when scrolling by hand, the page position takes over again
+          for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+            document.querySelector("main").addEventListener(type, () => { this.pinned = null; }, { passive: true });
+          }
+          this.pinned = this.topics.find((link) => link.getAttribute("href") === location.hash) ?? null;
+          this.mark();
+        }
+
+        static plain(text) {
+          return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+        }
+
+        handleEvent(event) {
+          if (event.type === "input") {
+            this.filter();
+          } else if (event.type === "keydown") {
+            if (event.key === "Enter") this.links.find((link) => !link.parentElement.hidden)?.click();
+            if (event.key === "Escape") {
+              this.search.value = "";
+              this.filter();
+            }
+          } else if (event.type === "click") {
+            if (event.target === this.toggle) {
+              this.open(!this.sidebar.classList.contains("is-open"));
+            } else if (this.topics.includes(event.target)) {
+              this.pinned = event.target;
+              this.open(false);
+              this.mark();
+            }
+          } else {
+            this.mark();
+          }
+        }
+
+        open(state) {
+          this.sidebar.classList.toggle("is-open", state);
+          this.toggle.setAttribute("aria-expanded", String(state));
+        }
+
+        filter() {
+          const query = DocsNav.plain(this.search.value.trim());
+          this.links.forEach((link, i) => { link.parentElement.hidden = !this.index[i].includes(query); });
+          for (const list of this.sidebar.querySelectorAll(".doc-topics ul")) {
+            const none = !list.querySelector("li:not([hidden])");
+            list.hidden = none;
+            if (list.previousElementSibling?.tagName === "H2") list.previousElementSibling.hidden = none;
+          }
+          this.empty.hidden = this.links.some((link) => !link.parentElement.hidden);
+        }
+
+        mark() {
+          let current = this.pinned;
+          if (!current) {
+            const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            let i = this.sections.length - 1;
+            while (!end && i > 0 && this.sections[i].getBoundingClientRect().top > 80) i -= 1;
+            current = this.topics[i];
+          }
+          if (current === this.current) return;
+          this.current?.removeAttribute("aria-current");
+          current.setAttribute("aria-current", "true");
+          this.current = current;
+          // keeps the current topic visible without moving the page
+          const box = current.closest(".doc-topics");
+          const link = current.getBoundingClientRect();
+          const view = box.getBoundingClientRect();
+          if (link.top < view.top) box.scrollTop -= view.top - link.top;
+          else if (link.bottom > view.bottom) box.scrollTop += link.bottom - view.bottom;
+        }
+      }
+
+      new DocsNav(document.querySelector(".doc-layout"));
+    }
+  </script>
+</body>
+</html>

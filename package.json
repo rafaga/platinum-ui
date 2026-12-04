@@ -1,0 +1,23 @@
+{
+  "name": "platinum-ui",
+  "version": "1.0.0",
+  "description": "Mac OS 8 (Platinum) style interface components for the web. No dependencies, no build step.",
+  "keywords": [
+    "mac-os-8",
+    "platinum",
+    "retro",
+    "css",
+    "ui",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "style": "dist/platinum.css",
+  "main": "dist/platinum.js",
+  "files": [
+    "dist",
+    "docs",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ]
+}

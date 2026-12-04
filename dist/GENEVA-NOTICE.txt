@@ -1,0 +1,14 @@
+Geneva 9.1 (dist/geneva-9-1.otf.woff2)
+Copyright Kelsey Higham 2016
+Based on "Geneva 9" (FontStruct: https://fontstruct.com/fontstructions/show/349277)
+Licensed under the SIL Open Font License, Version 1.1.
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+(plain text: https://openfontlicense.org/documents/OFL.txt)
+
+Geneva 9.1 Bold (dist/geneva-9-1-bold.otf.woff2)
+Derivative of Geneva 9.1 created for Platinum UI: every glyph is merged with a copy
+of itself shifted one pixel to the right, and the advance width grows by two pixels.
+It is distributed under the same SIL Open Font License, Version 1.1.
+
+The fonts may not be sold by themselves. If you redistribute them, keep this notice
+and include the complete text of the OFL (OFL.txt) next to them.

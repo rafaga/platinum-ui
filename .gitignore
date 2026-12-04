@@ -1,0 +1,5 @@
+# Virtue is © Marty P. Pfeiffer; its redistribution terms are unknown, so it is not published.
+dist/virtue.ttf
+.DS_Store
+Thumbs.db
+node_modules/

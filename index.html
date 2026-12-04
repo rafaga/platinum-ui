@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platinum UI: live demo</title>
+  <meta name="description" content="Mac OS 8 (Platinum) style interface components for the web. No dependencies, no build step.">
+  <link rel="icon" href="docs/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="dist/platinum.min.css">
+  <script src="dist/platinum.min.js" defer></script>
+  <style>a.pt-button { text-decoration: none; }</style>
+</head>
+<body class="pt">
+
+  <nav class="pt-menubar">
+    <div class="pt-menu"><button type="button" class="pt-logo" aria-label="Platinum Menu">Platinum</button>
+      <ul class="pt-menu-list">
+        <li><button type="button" data-action="about">About Platinum UI</button></li>
+      </ul>
+    </div>
+    <div class="pt-menubar-extras"><span class="pt-clock"></span></div>
+  </nav>
+
+  <main class="pt-container">
+    <section class="pt-window" style="max-width: 460px; margin: 24px auto">
+      <h2 class="pt-titlebar">Platinum UI</h2>
+      <div class="pt-stack">
+        <p class="pt-text">Mac OS 8 style interface components for web pages. Plain HTML classes, no dependencies, nothing to build.</p>
+        <div class="pt-buttons is-column">
+          <a class="pt-button is-default" href="examples/desktop.html">Open the desktop demo</a>
+          <a class="pt-button" href="docs/index.html">Documentation</a>
+          <a class="pt-button" href="examples/control-panel.html">Control panels</a>
+          <a class="pt-button" href="examples/extras.html">Manual pieces</a>
+          <a class="pt-button" href="examples/starter.html">Basic page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="about" class="pt-dialog">
+    <form method="dialog">
+      <div class="pt-alert-body">
+        <span class="pt-alert-icon" data-kind="note" aria-hidden="true"></span>
+        <p>Platinum UI: Mac OS 8 style components for the web.</p>
+      </div>
+      <div class="pt-dialog-actions"><button class="pt-button is-default" autofocus>OK</button></div>
+    </form>
+  </dialog>
+
+</body>
+</html>

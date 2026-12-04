@@ -2,6 +2,16 @@
 
 Mac OS 8 (Platinum) style interface components for web pages, in the spirit of Bootstrap: classes in your HTML and nothing to build. No dependencies; it also works from `file://`.
 
+## Live demo
+
+The repository is published as a static site with GitHub Pages, so anyone can try it without downloading anything:
+
+- Landing page: `https://rafaga.github.io/platinum-ui/`
+- Documentation: `https://rafaga.github.io/platinum-ui/docs/`
+- Desktop demo: `https://rafaga.github.io/platinum-ui/examples/desktop.html`
+
+To enable it, open **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` then deploys on every push to `main`.
+
 ## Installation
 
 Copy the `dist` folder into your project:

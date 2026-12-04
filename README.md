@@ -118,8 +118,7 @@ Developed and tested only in Chromium. Other browsers (Firefox, Safari) should w
 ## Fonts
 
 The UI font is **Virtue** (© 1999 Marty P. Pfeiffer, Scooter Graphics) if `dist/virtue.ttf` exists or it is installed on the computer.
-That file is not covered by this library's license and its distribution terms are not stated, so it is **not included in the repository** (`.gitignore` excludes it): get the author's permission before publishing it.
-Without Virtue, ChicagoFLF is used. It is embedded in `platinum.css`, is in the public domain (`dist/FONT-README.txt`) and also covers the symbols Virtue lacks.
+That file is not covered by this library's license and its distribution terms are not stated. Without Virtue, ChicagoFLF is used. It is embedded in `platinum.css`, is in the public domain (`dist/FONT-README.txt`) and also covers the symbols Virtue lacks.
 
 The small font (`--pt-small-font`) is **Geneva 9.1** by Kelsey Higham (`dist/geneva-9-1.otf.woff2`), a clone of [Geneva 9](https://fontstruct.com/fontstructions/show/349277).
 It is published under the SIL Open Font License 1.1, not the library's MIT license: see `dist/GENEVA-NOTICE.txt`, and include the full license text if you redistribute the font.

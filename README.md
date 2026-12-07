@@ -125,7 +125,7 @@ They were generated for this library and are not copies of any existing set of p
 
 ## Browser support
 
-Developed and tested only in Chromium. Other browsers (Firefox, Safari) should work but have not been fully verified; bug reports are welcome.
+Developed and tested in Chromium and Firefox. Other browsers like Safari should work but have not been fully verified; bug reports are welcome.
 
 ## Fonts
 

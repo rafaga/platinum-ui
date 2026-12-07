@@ -8,7 +8,7 @@ The repository is published as a static site with GitHub Pages, so anyone can tr
 
 - Landing page: `https://rafaga.github.io/platinum-ui/`
 - Documentation: `https://rafaga.github.io/platinum-ui/docs/`
-- Desktop demo: `https://rafaga.github.io/platinum-ui/examples/desktop.html`
+- Desktop demo: `https://rafaga.github.io/platinum-ui/examples/all.html`
 
 To enable it, open **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` then deploys on every push to `main`.
 
@@ -34,7 +34,7 @@ Copy the `dist` folder into your project:
 
 They were generated from the readable files with esbuild (JS) and lightningcss (CSS), swapping the embedded font for its WOFF2 version; the readable files remain the source of truth.
 
-Starting point: `examples/starter.html`. `examples/control-panel.html` combines the controls and `examples/extras.html` gathers the remaining pieces of the guidelines. Documentation with copyable examples: `docs/index.html`.
+Example: `examples/all.html` (every component on one desktop, driven from the menu bar). Documentation with copyable examples: `docs/index.html`.
 
 ## Classes
 
@@ -53,7 +53,7 @@ Starting point: `examples/starter.html`. `examples/control-panel.html` combines 
 | `pt-header` (`is-list`), `pt-table is-outline`, `pt-frame`, `pt-modeless-frame` | Headers, outline lists and frames |
 | `pt-form`, `pt-buttons`, `pt-choices`, `pt-toolbar`, `pt-text`, `pt-small`, `pt-notice` | Measurements and text from the guidelines |
 | `pt-labeled`, `pt-grow` | Control with a label underneath (inside `pt-toolbar`); content that fills the window height |
-| `pt-bevel-slider`, `pt-shortcut`, `pt-controlstrip`, `pt-utility is-side` / `is-titled` | Pop-up slider, shortcuts, control strip, palettes |
+| `pt-bevel-slider`, `pt-shortcut`, `pt-controlstrip`, `pt-utility is-side` / `is-titled`, `pt-pager` | Pop-up slider, shortcuts, control strip, palettes, utility window with pages (`data-page`) |
 | `data-visible="3"` on `pt-controlstrip` | Modules visible at once; the arrows scroll the rest |
 | `pt-icon`, `pt-finder`, `pt-files`, `pt-palette`, `pt-wells`, `pt-clock`, `pt-switcher` | Desktop |
 
@@ -63,6 +63,7 @@ Starting point: `examples/starter.html`. `examples/control-panel.html` combines 
 |---|---|
 | `data-close`, `data-shade`, `data-zoom` | Window boxes (`="false"` removes them on a desktop) |
 | `data-resize` | Resizable window (desktop only) |
+| `data-label-open` (on a disclosure `summary`) | Label shown while the triangle is open, e.g. "Hide Item Information" |
 | `data-zoom="vertical\|horizontal"` | One-way zoom |
 | `data-pt-panes="id"` | List, pop-up menu or button group that shows the chosen `data-pane` child |
 | `data-live` | The slider changes while dragging (emits `input`). Without it a ghost indicator is shown and the value changes on release |
@@ -74,6 +75,7 @@ Starting point: `examples/starter.html`. `examples/control-panel.html` combines 
 | `data-cancel` | Button that answers to Escape and ⌘. in a dialog |
 | `data-label-alt` | Alternate label of a `data-pt-toggle` button |
 | `data-pt-sound`, `data-pt-dblclick="false"` (on `<html>`) | Turns sounds on; removes collapsing on double-click |
+| `data-pt-zoomrects="false"` (on `<html>`) | Turns off the classic zoom-rectangle animation when windows open, close or zoom (also off with `prefers-reduced-motion`) |
 | `data-value`, `data-readonly` | Initial value and read-only mode on `pt-date` and `pt-time` |
 | `data-mixed` | Mixed state on checkboxes and radios |
 | `data-hold` | On `pt-bevel-menu`: click triggers, press and hold opens the menu |

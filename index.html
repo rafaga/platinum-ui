@@ -8,44 +8,86 @@
   <link rel="icon" href="docs/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="dist/platinum.min.css">
   <script src="dist/platinum.min.js" defer></script>
-  <style>a.pt-button { text-decoration: none; }</style>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; background: var(--pt-pattern); }
+    .demos { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 12px; }
+    .demos-side { flex: none; width: 230px; }
+    .demos-side .pt-window { margin: 0; }
+    .demos-list { margin: 0; padding: 0; list-style: none; }
+    .demos-list a { display: block; padding: 5px 8px; border-bottom: 1px solid #ccc; color: #000; text-decoration: none; }
+    .demos-list a:hover { background: #eee; }
+    .demos-list a[aria-current="page"] { background: var(--pt-highlight); color: var(--pt-highlight-text); }
+    .demos-list strong { display: block; }
+    .demos-list small { font-family: var(--pt-small-font); font-size: 16px; }
+    .demos-view { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .demos-view .pt-window { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+    .demos-view .pt-window-body { flex: 1; min-height: 0; display: flex; padding: 0; overflow: hidden; }
+    .demos-frame { flex: 1; min-width: 0; border: 0; background: #fff; }
+    @media (max-width: 760px) {
+      .demos { flex-direction: column; }
+      .demos-side { width: auto; }
+      .demos-list { display: flex; overflow-x: auto; }
+      .demos-list li { flex: none; }
+      .demos-list small { display: none; }
+    }
+  </style>
 </head>
 <body class="pt">
 
-  <nav class="pt-menubar">
-    <div class="pt-menu"><button type="button" class="pt-logo" aria-label="Platinum Menu">Platinum</button>
-      <ul class="pt-menu-list">
-        <li><button type="button" data-action="about">About Platinum UI</button></li>
-      </ul>
-    </div>
-    <div class="pt-menubar-extras"><span class="pt-clock"></span></div>
-  </nav>
+  <main class="demos">
+    <aside class="demos-side">
+      <section class="pt-window">
+        <h2 class="pt-titlebar">Demos</h2>
+        <ul class="demos-list" id="demos-list">
+          <li><a href="examples/all.html" target="demo" id="all"><strong>All components</strong><small>One desktop, everything from the menus</small></a></li>
+          <li><a href="docs/index.html" target="demo" id="documentation"><strong>Documentation</strong><small>Every component with its code</small></a></li>
+        </ul>
+      </section>
+    </aside>
 
-  <main class="pt-container">
-    <section class="pt-window" style="max-width: 460px; margin: 24px auto">
-      <h2 class="pt-titlebar">Platinum UI</h2>
-      <div class="pt-stack">
-        <p class="pt-text">Mac OS 8 style interface components for web pages. Plain HTML classes, no dependencies, nothing to build.</p>
-        <div class="pt-buttons is-column">
-          <a class="pt-button is-default" href="examples/desktop.html">Open the desktop demo</a>
-          <a class="pt-button" href="docs/index.html">Documentation</a>
-          <a class="pt-button" href="examples/control-panel.html">Control panels</a>
-          <a class="pt-button" href="examples/extras.html">Manual pieces</a>
-          <a class="pt-button" href="examples/starter.html">Basic page</a>
-        </div>
+    <section class="demos-view">
+      <div class="pt-window">
+        <h2 class="pt-titlebar" id="demo-title">All components</h2>
+        <iframe class="demos-frame" name="demo" title="Demo" src="examples/all.html"></iframe>
       </div>
     </section>
   </main>
 
-  <dialog id="about" class="pt-dialog">
-    <form method="dialog">
-      <div class="pt-alert-body">
-        <span class="pt-alert-icon" data-kind="note" aria-hidden="true"></span>
-        <p>Platinum UI: Mac OS 8 style components for the web.</p>
-      </div>
-      <div class="pt-dialog-actions"><button class="pt-button is-default" autofocus>OK</button></div>
-    </form>
-  </dialog>
+  <script>
+    // chooses which demo the frame shows; the address (#desktop, #documentation...) can be shared
+    class DemoViewer {
+      constructor(list) {
+        this.links = [...list.querySelectorAll("a")];
+        this.title = document.getElementById("demo-title");
+        this.frame = document.querySelector("iframe[name=demo]");
+        list.addEventListener("click", this);
+        addEventListener("hashchange", this);
+        this.select(this.links.find((link) => `#${link.id}` === location.hash) ?? this.links[0], false);
+      }
 
+      handleEvent(event) {
+        if (event.type === "hashchange") {
+          const link = this.links.find((item) => `#${item.id}` === location.hash);
+          if (link) this.select(link, true);
+          return;
+        }
+        const link = event.target.closest("a");
+        if (!link) return;
+        event.preventDefault();
+        history.replaceState(null, "", `#${link.id}`);
+        this.select(link, true);
+      }
+
+      select(link, load) {
+        for (const item of this.links) item.toggleAttribute("aria-current", item === link);
+        for (const item of this.links) if (item === link) item.setAttribute("aria-current", "page");
+        this.title.textContent = link.querySelector("strong").textContent;
+        if (load) this.frame.src = link.getAttribute("href");
+        else if (link !== this.links[0]) this.frame.src = link.getAttribute("href");
+      }
+    }
+    new DemoViewer(document.getElementById("demos-list"));
+  </script>
 </body>
 </html>

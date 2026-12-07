@@ -1,6 +1,71 @@
 /*! Platinum UI: Mac OS 8 style components. No dependencies. MIT license. */
 // the block keeps internal classes out of the global namespace; only Platinum is exposed
 {
+    /* Classic Mac OS "zoom rectangles": outlines that fly from one rectangle to another when a window opens, closes or zooms. */
+    class PtZoomRects {
+        static duration = 240;
+        static trail = 3;
+
+        static get enabled() {
+            return document.documentElement.dataset.ptZoomrects !== "false" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        }
+
+        static pointer = null;
+
+        // remembers where the last click happened, so windows opened from a menu grow from there
+        static track() {
+            document.addEventListener("pointerdown", (event) => { PtZoomRects.pointer = { x: event.clientX, y: event.clientY }; }, true);
+        }
+
+        // rectangle an origin stands for: an element's box, or a small box at the last click (or the top left, for the keyboard)
+        static rect(origin) {
+            if (origin instanceof Element) return origin.isConnected ? origin.getBoundingClientRect() : null;
+            return origin ?? null;
+        }
+
+        static fallback() {
+            const { x, y } = PtZoomRects.pointer ?? { x: 24, y: 0 };
+            return { left: x - 8, top: y - 6, width: 16, height: 12 };
+        }
+
+        // target (optional) stays invisible while the outlines move
+        constructor(from, to, target) {
+            this.from = from;
+            this.to = to;
+            this.target = target;
+            this.start = null;
+            if (target) target.style.visibility = "hidden";
+            this.boxes = Array.from({ length: PtZoomRects.trail }, () => {
+                const box = document.createElement("div");
+                box.className = "pt-zoomrect";
+                box.hidden = true;
+                document.body.append(box);
+                return box;
+            });
+            this.step = (time) => this.frame(time);
+            requestAnimationFrame(this.step);
+        }
+
+        frame(time) {
+            this.start ??= time;
+            const progress = Math.min(1, (time - this.start) / PtZoomRects.duration);
+            this.boxes.forEach((box, index) => {
+                const t = progress - index * 0.1;
+                box.hidden = t <= 0 || progress >= 1;
+                if (box.hidden) return;
+                for (const [property, key] of [["left", "left"], ["top", "top"], ["width", "width"], ["height", "height"]]) {
+                    box.style[property] = `${this.from[key] + (this.to[key] - this.from[key]) * t}px`;
+                }
+            });
+            if (progress < 1) {
+                requestAnimationFrame(this.step);
+                return;
+            }
+            this.boxes.forEach((box) => box.remove());
+            if (this.target) this.target.style.visibility = "";
+        }
+    }
+
     class PtWindow {
         static all = [];
         static stack = [];
@@ -28,7 +93,7 @@
                 if (grip) this.bindDrag(grip, "resize");
             }
 
-            this.bindBox(".pt-box-close", "Close", () => { this.element.hidden = true; });
+            this.bindBox(".pt-box-close", "Close", () => this.hide());
             this.bindBox(".pt-box-zoom", "Zoom", () => this.toggleZoom());
             this.bindBox(".pt-box-shade", "Collapse", (event) => this.collapse(event.altKey));
             this.title.addEventListener("dblclick", (event) => {
@@ -187,16 +252,32 @@
             }
         }
 
-        show() {
+        // origin (optional): element the window opens from and closes back to, such as an icon
+        show(origin) {
+            const wasHidden = this.element.hidden;
             this.element.hidden = false;
             this.element.classList.remove("is-shaded");
             this.activate();
             if (!this.floating) this.element.scrollIntoView({ block: "nearest" });
+            if (this.floating) {
+                this.origin = origin ?? (wasHidden ? PtZoomRects.fallback() : this.origin);
+                if (wasHidden && PtZoomRects.enabled) {
+                    new PtZoomRects(PtZoomRects.rect(this.origin), this.element.getBoundingClientRect(), this.element);
+                }
+            }
             // a modeless dialog opens with the cursor in its first field
             if (this.dialog) this.element.querySelector("input:not([type='checkbox'], [type='radio']), textarea")?.focus();
         }
 
+        hide() {
+            const rect = this.element.getBoundingClientRect();
+            this.element.hidden = true;
+            const to = PtZoomRects.rect(this.origin);
+            if (to && this.floating && PtZoomRects.enabled) new PtZoomRects(rect, to);
+        }
+
         toggleZoom() {
+            const before = this.element.getBoundingClientRect();
             if (this.restore) {
                 this.element.style.width = this.restore.width;
                 this.inner.style.height = this.restore.height;
@@ -211,6 +292,7 @@
                 if (axis !== "vertical") this.element.style.width = `${Math.round(Math.max(width, rect.width))}px`;
                 if (axis !== "horizontal") this.inner.style.height = `${Math.round(height + extra)}px`;
             }
+            if (this.floating && PtZoomRects.enabled) new PtZoomRects(before, this.element.getBoundingClientRect(), this.element);
         }
     }
 
@@ -405,6 +487,67 @@
         }
     }
 
+    /* Pager of a utility window (figure 5-4): arrows and a page number; the pages are the [data-page] children of the window body. */
+    class PtPager {
+        constructor(element) {
+            this.element = element;
+            this.body = element.closest(".pt-window-body");
+            this.pages = [...this.body.querySelectorAll("[data-page]")];
+            this.header = this.body.querySelector(":scope > .pt-header");
+            this.index = 0;
+            this.build();
+            element.addEventListener("click", this);
+            this.show(0);
+        }
+
+        build() {
+            if (this.element.querySelector("button")) return;
+            const make = (name, label) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `pt-pager-${name}`;
+                button.setAttribute("aria-label", label);
+                return button;
+            };
+            this.element.append(make("prev", "Previous page"), document.createElement("output"), make("next", "Next page"));
+        }
+
+        handleEvent(event) {
+            const button = event.target.closest("button");
+            if (!button || button.disabled) return;
+            this.show(this.index + (button.classList.contains("pt-pager-next") ? 1 : -1));
+        }
+
+        show(index) {
+            this.index = Math.max(0, Math.min(this.pages.length - 1, index));
+            this.pages.forEach((page, i) => { page.hidden = i !== this.index; });
+            this.element.querySelector("output").textContent = String(this.index + 1);
+            this.element.querySelector(".pt-pager-prev").disabled = this.index === 0;
+            this.element.querySelector(".pt-pager-next").disabled = this.index === this.pages.length - 1;
+            const title = this.pages[this.index]?.dataset.title;
+            if (this.header && title) this.header.textContent = title;
+        }
+    }
+
+    /* Label of a disclosure triangle that changes while it is open: <summary data-label-open="Hide Item Information">Show Item Information</summary>. */
+    class PtDisclosure {
+        constructor(summary) {
+            this.details = summary.parentElement;
+            this.summary = summary;
+            this.closedLabel = summary.textContent;
+            this.details.addEventListener("toggle", this);
+            this.sync();
+        }
+
+        handleEvent() {
+            this.sync();
+        }
+
+        sync() {
+            this.summary.textContent = this.details.open ? this.summary.dataset.labelOpen : this.closedLabel;
+        }
+    }
+
     class PtTabs {
         constructor(element) {
             this.build(element);
@@ -514,7 +657,7 @@
         }
 
         open() {
-            Platinum.open(this.element.dataset.open);
+            Platinum.open(this.element.dataset.open, this.element);
         }
     }
 
@@ -1479,7 +1622,7 @@
         handleEvent(event) {
             if (event.type === "click") {
                 const opener = event.target.closest("[data-pt-open]");
-                if (opener) Platinum.open(opener.dataset.ptOpen);
+                if (opener) Platinum.open(opener.dataset.ptOpen, opener);
                 const toggler = event.target.closest("[data-pt-toggle]");
                 if (toggler) this.toggle(toggler);
                 const accent = event.target.closest("[data-set-accent]");
@@ -1791,14 +1934,14 @@
         constructor(element) {
             this.element = element;
             this.value = element.dataset.value ?? "";
-            this.name = element.dataset.label ?? "este control";
+            this.name = element.dataset.label ?? "this control";
             PtShortcutField.all.push(this);
             this.text = document.createElement("span");
             this.text.className = "pt-shortcut-value";
             const button = document.createElement("button");
             button.type = "button";
             button.className = "pt-button";
-            button.textContent = "Cambiar…";
+            button.textContent = "Change…";
             button.addEventListener("click", () => this.ask());
             element.append(this.text, button);
             this.apply(this.value);
@@ -1806,7 +1949,7 @@
 
         apply(value) {
             this.value = value;
-            this.text.textContent = value ? PtShortcuts.label(value) : "Ninguno";
+            this.text.textContent = value ? PtShortcuts.label(value) : "None";
             const item = document.getElementById(this.element.dataset.for);
             if (!item || !value) return;
             item.dataset.shortcut = value;
@@ -1881,6 +2024,8 @@
             [".pt-window", PtWindow],
             [".pt-menu, .pt-popup, .pt-bevel-menu", PtMenu],
             [".pt-tabs", PtTabs],
+            [".pt-pager", PtPager],
+            [".pt-disclosure > summary[data-label-open]", PtDisclosure],
             [".pt-icon", PtIcon],
             [".pt-finder, .pt-table.is-sortable", PtFinder],
             [".pt-stepper", PtStepper],
@@ -1923,12 +2068,12 @@
         }
 
         // opens a dialog or shows a window by its id
-        static open(id) {
+        static open(id, origin) {
             const target = id ? document.getElementById(id) : null;
             if (target instanceof HTMLDialogElement) {
                 if (!target.open) target.showModal();
             } else if (target) {
-                PtWindow.all.find((win) => win.element === target)?.show();
+                PtWindow.all.find((win) => win.element === target)?.show(origin);
             }
         }
 
@@ -1938,6 +2083,7 @@
             new PtContextMenu();
             new PtShortcuts();
             new PtCommands(new PtBalloons());
+            PtZoomRects.track();
             Platinum.init();
             PtWindow.all.find((win) => win.floating && !win.utility && !win.element.hidden)?.activate();
         }

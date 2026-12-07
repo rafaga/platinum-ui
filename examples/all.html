@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platinum UI: all components</title>
+  <link rel="stylesheet" href="../dist/platinum.css">
+</head>
+<body class="pt-desktop" data-context="context-desktop">
+
+  <nav class="pt-menubar">
+    <div class="pt-menu"><button type="button" class="pt-logo" aria-label="Platinum Menu">Platinum</button>
+      <ul class="pt-menu-list" hidden>
+        <li><button type="button" data-action="about-platinum">About Platinum UI</button></li>
+        <li><hr></li>
+        <li><button type="button" data-action="open-all">Open All Windows</button></li>
+        <li><button type="button" data-action="docs">Documentation</button></li>
+        <li><hr></li>
+        <li class="pt-submenu"><button type="button">Recent Documents</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-action="finder">Report</button></li>
+            <li><button type="button" data-action="finder">Notes</button></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="pt-menu"><button type="button">File</button>
+      <ul class="pt-menu-list" hidden>
+        <li class="pt-submenu"><button type="button">Desktop</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-action="controls" data-key="Digit1">Controls<kbd>Alt+1</kbd></button></li>
+            <li><button type="button" data-action="lists" data-key="Digit2">Tabs and Lists<kbd>Alt+2</kbd></button></li>
+            <li><button type="button" data-action="finder" data-key="Digit3">Disk<kbd>Alt+3</kbd></button></li>
+            <li><button type="button" data-action="extras" data-key="Digit4">More Components<kbd>Alt+4</kbd></button></li>
+          </ul>
+        </li>
+        <li class="pt-submenu"><button type="button">Control Panels</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-action="appearance" data-key="Digit5">Appearance<kbd>Alt+5</kbd></button></li>
+            <li><button type="button" data-action="clock" data-key="Digit6">Date and Time<kbd>Alt+6</kbd></button></li>
+            <li><button type="button" data-action="find" data-key="Digit7">Find…<kbd>Alt+7</kbd></button></li>
+          </ul>
+        </li>
+        <li class="pt-submenu"><button type="button">Manual Pieces</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-action="shapes">Forms</button></li>
+            <li><button type="button" data-action="connection" data-key="Digit8">Connection<kbd>Alt+8</kbd></button></li>
+            <li><button type="button" data-action="misc">Misc</button></li>
+          </ul>
+        </li>
+        <li class="pt-submenu"><button type="button">Utility Windows</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-action="tools" data-key="Digit9">Tools<kbd>Alt+9</kbd></button></li>
+            <li><button type="button" data-action="side">Side Palette</button></li>
+            <li><button type="button" data-action="titled">Colors</button></li>
+            <li><button type="button" data-action="about-help">About Help</button></li>
+          </ul>
+        </li>
+        <li><hr></li>
+        <li><button type="button" id="sort-close" data-shortcut="Control+KeyE" data-action="connection">Connection…</button></li>
+        <li><button type="button" disabled>Print…</button></li>
+      </ul>
+    </div>
+    <div class="pt-menu"><button type="button">Edit</button>
+      <ul class="pt-menu-list" hidden>
+        <li><button type="button" disabled>Undo<kbd>⌘Z</kbd></button></li>
+        <li><hr></li>
+        <li><button type="button">Copy</button></li>
+        <li><button type="button">Paste</button></li>
+        <li><hr></li>
+        <li><button type="button" disabled>Preferences…</button></li>
+      </ul>
+    </div>
+    <div class="pt-menu"><button type="button">Dialogs</button>
+      <ul class="pt-menu-list" hidden>
+        <li><button type="button" data-action="alert-stop">Stop Alert</button></li>
+        <li><button type="button" data-action="alert-caution">Caution Alert</button></li>
+        <li><button type="button" data-action="alert-note">Note</button></li>
+        <li><hr></li>
+        <li><button type="button" data-action="dialog-modal">Modal Dialog</button></li>
+        <li><button type="button" data-action="dialog-fixed">Fixed Modal Dialog</button></li>
+        <li><button type="button" data-action="dialog-movable">Movable Dialog</button></li>
+      </ul>
+    </div>
+    <div class="pt-menu"><button type="button">Options</button>
+      <ul class="pt-menu-list" hidden>
+        <li><button type="button" data-action="zoomrects" aria-checked="true">Zoom Rectangles</button></li>
+        <li><button type="button" data-action="balloons" aria-checked="false">Show Balloons</button></li>
+        <li><hr></li>
+        <li class="pt-submenu"><button type="button">Accent Color</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-set-accent="" aria-checked="true">Lavender</button></li>
+            <li><button type="button" data-set-accent="blue" aria-checked="false">Blue</button></li>
+            <li><button type="button" data-set-accent="green" aria-checked="false">Green</button></li>
+            <li><button type="button" data-set-accent="red" aria-checked="false">Red</button></li>
+            <li><button type="button" data-set-accent="gold" aria-checked="false">Gold</button></li>
+            <li><button type="button" data-set-accent="gray" aria-checked="false">Gray</button></li>
+          </ul>
+        </li>
+        <li class="pt-submenu"><button type="button">Selection Color</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-set-highlight="" aria-checked="true">Indigo</button></li>
+            <li><button type="button" data-set-highlight="yellow" aria-checked="false">Yellow</button></li>
+            <li><button type="button" data-set-highlight="green" aria-checked="false">Green</button></li>
+            <li><button type="button" data-set-highlight="blue" aria-checked="false">Blue</button></li>
+            <li><button type="button" data-set-highlight="pink" aria-checked="false">Pink</button></li>
+            <li><button type="button" data-set-highlight="lavender" aria-checked="false">Lavender</button></li>
+            <li><button type="button" data-set-highlight="gray" aria-checked="false">Gray</button></li>
+          </ul>
+        </li>
+        <li><hr></li>
+        <li><button type="button" data-action="controlstrip" aria-checked="true">Control Strip</button></li>
+      </ul>
+    </div>
+    <div class="pt-menu"><button type="button">Help</button>
+      <ul class="pt-menu-list" hidden>
+        <li><button type="button" data-action="about-help">About Help</button></li>
+        <li><button type="button" data-action="balloons" aria-checked="false">Show Balloons</button></li>
+      </ul>
+    </div>
+    <div class="pt-menubar-extras">
+      <span class="pt-clock"></span>
+      <div class="pt-menu pt-switcher"><button type="button">Windows</button>
+        <ul class="pt-menu-list" hidden></ul>
+      </div>
+    </div>
+  </nav>
+
+  <button type="button" class="pt-icon" data-kind="disk" data-open="finder" data-context="context-icon" style="left:calc(100% - 96px); top:36px" data-help="Double-click to open the disk."><span>Disk</span></button>
+  <button type="button" class="pt-icon" data-kind="folder" data-open="lists" data-context="context-icon" style="left:calc(100% - 96px); top:100px" data-help="Opens the tabs and lists window."><span>Folder</span></button>
+  <button type="button" class="pt-icon" data-kind="panel" data-open="connection" data-context="context-icon" style="left:calc(100% - 96px); top:164px" data-help="Opens the Connection panel."><span>Connection</span></button>
+
+  <!-- DESKTOP -->
+  <div id="controls" class="pt-window" style="left:30px; top:50px; width:330px">
+    <h1 class="pt-titlebar">Controls</h1>
+    <div class="pt-window-body pt-pad">
+      <fieldset class="pt-group"><legend>Options</legend>
+        <div class="pt-row">
+          <label><input type="checkbox" class="pt-check" checked>Enabled</label>
+          <label><input type="checkbox" class="pt-check">Free</label>
+          <label><input type="checkbox" class="pt-check" disabled>Unavailable</label>
+        </div>
+        <div class="pt-row">
+          <label><input type="radio" class="pt-radio" name="r" checked>One</label>
+          <label><input type="radio" class="pt-radio" name="r">Two</label>
+        </div>
+      </fieldset>
+      <div class="pt-row"><label for="name">Name:</label><input id="name" class="pt-field" value="Untitled"></div>
+      <div class="pt-row"><span>Size:</span>
+        <div class="pt-popup"><button type="button" class="pt-button">Medium</button>
+          <ul class="pt-menu-list" hidden>
+            <li><button type="button" aria-checked="false">Small</button></li>
+            <li><button type="button" aria-checked="true">Medium</button></li>
+            <li><button type="button" aria-checked="false">Large</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-row" data-help="The arrows raise or lower the number."><label for="copies">Copies:</label>
+        <span class="pt-stepper"><input id="copies" type="number" class="pt-field" value="1" min="1" max="99">
+        </span>
+        <button type="button" class="pt-bevel" aria-label="Bevel button" data-help="Bevel button.">★</button>
+      </div>
+      <hr class="pt-separator">
+      <div class="pt-row"><progress class="pt-progress" value="60" max="100"></progress></div>
+      <div class="pt-row"><progress class="pt-progress" aria-label="Working"></progress></div>
+      <div class="pt-row"><input type="range" class="pt-slider" value="40" aria-label="Level"></div>
+      <div class="pt-row" style="justify-content:flex-end">
+        <button type="button" class="pt-button" disabled>Help</button>
+        <button type="button" class="pt-button">Cancel</button>
+        <button type="button" class="pt-button is-default">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lists" data-resize class="pt-window" style="left:390px; top:90px; width:300px">
+    <h1 class="pt-titlebar">Tabs and Lists</h1>
+    <div class="pt-window-body pt-pad">
+      <div class="pt-tabs">
+        <div class="pt-tablist" role="tablist">
+          <button type="button" class="pt-tab" role="tab">Files</button>
+          <button type="button" class="pt-tab" role="tab">Text</button>
+        </div>
+        <div class="pt-tabpanel" role="tabpanel">
+          <div class="pt-scroller" data-scroll="y" style="height:112px">
+          <div class="pt-list">
+            <details open><summary>System Folder</summary>
+              <ul><li>Extensions</li><li>Control Panels</li><li>Preferences</li><li>Fonts</li></ul>
+            </details>
+            <details><summary>Applications</summary><ul><li>TextEditor</li><li>Calculator</li></ul></details>
+            <details><summary>Documents</summary><ul><li>Notes</li></ul></details>
+          </div>
+          </div>
+        </div>
+        <div class="pt-tabpanel" role="tabpanel">
+          <div class="pt-scroller" data-scroll="y" style="height:112px"><textarea class="pt-field" aria-label="Text">Type here.</textarea></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="finder" data-resize class="pt-window pt-finder" style="left:200px; top:200px; width:380px" hidden>
+    <h1 class="pt-titlebar">Disk</h1>
+    <div class="pt-window-body" style="height:150px">
+      <div class="pt-finder-bar"><span>3 items</span>
+        <span><button type="button" class="pt-bevel" data-view="list">List</button> <button type="button" class="pt-bevel" data-view="icons">Icons</button></span>
+      </div>
+      <div class="pt-scroller" data-scroll="both"><div>
+      <table class="pt-table">
+        <thead><tr><th><button type="button">Name</button></th><th><button type="button">Size</button></th><th><button type="button">Modified</button></th></tr></thead>
+        <tbody>
+          <tr tabindex="0" data-context="context-icon" data-help="Contains the system files."><td>System Folder</td><td data-value="0">--</td><td>2026-11-02</td></tr>
+          <tr tabindex="0" data-context="context-icon" data-help="24 K document."><td>Report</td><td data-value="24">24 K</td><td>2026-12-01</td></tr>
+          <tr tabindex="0" data-context="context-icon" data-help="4 K document."><td>Notes</td><td data-value="4">4 K</td><td>2026-10-15</td></tr>
+        </tbody>
+      </table>
+      <div class="pt-files"><div class="pt-file" tabindex="0" data-kind="folder" data-context="context-icon" data-help="Contains the system files."><span>System Folder</span></div><div class="pt-file" tabindex="0" data-kind="doc" data-context="context-icon" data-help="24 K document."><span>Report</span></div><div class="pt-file" tabindex="0" data-kind="doc" data-context="context-icon" data-help="4 K document."><span>Notes</span></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div id="extras" class="pt-window" style="left:150px; top:60px; width:330px" hidden>
+    <h1 class="pt-titlebar">More Components</h1>
+    <div class="pt-window-body pt-pad">
+      <div class="pt-row"><span>Date:</span>
+        <span class="pt-date"></span>
+        <span class="pt-spinner" role="status" aria-label="Working"></span>
+      </div>
+      <div class="pt-slider-group">
+        <input type="range" class="pt-slider" min="0" max="2" step="1" value="1" aria-label="Duration">
+        <div class="pt-ticks"><span>Short</span><span>Medium</span><span>Long</span></div>
+      </div>
+      <hr class="pt-separator">
+      <div class="pt-row pt-wells">
+        <button type="button" class="pt-well" data-kind="folder" aria-label="Folder" aria-pressed="true"></button>
+        <button type="button" class="pt-well" data-kind="doc" aria-label="Document" aria-pressed="false"></button>
+      </div>
+      <div class="pt-scroller" data-scroll="x" style="height:62px"><div class="pt-scrollbox">Wide sample content for the placard and this window's horizontal scroll bar.</div><span class="pt-placard">View: 100%</span></div>
+    </div>
+  </div>
+
+  <!-- CONTROL PANELS -->
+  <div id="appearance" class="pt-window is-dialog" style="left:40px; top:70px; width:400px" hidden>
+    <h2 class="pt-titlebar">Appearance</h2>
+    <div class="pt-window-body pt-pad">
+      <div class="pt-split">
+        <ul class="pt-listbox is-icons" data-pt-panes="sections" aria-label="Section">
+          <li data-kind="folder" data-pane="colors">Colors</li>
+          <li data-kind="doc" data-pane="text">Text</li>
+          <li data-kind="doc" data-pane="sound">Sound</li>
+        </ul>
+        <div id="sections">
+          <section data-pane="colors">
+            <fieldset class="pt-group">
+              <legend>Sort
+                <span class="pt-popup" data-pt-panes="sort"><button type="button" class="pt-button">By Name</button>
+                  <ul class="pt-menu-list">
+                    <li><button type="button" data-pane="name" aria-checked="true">By Name</button></li>
+                    <li><button type="button" data-pane="date" aria-checked="false">By Date</button></li>
+                  </ul>
+                </span>
+              </legend>
+              <div id="sort">
+                <div data-pane="name"><label><input type="radio" class="pt-radio" name="n" checked>A to Z</label><br><label><input type="radio" class="pt-radio" name="n">Z to A</label></div>
+                <div data-pane="date"><label><input type="radio" class="pt-radio" name="f" checked>Newest First</label><br><label><input type="radio" class="pt-radio" name="f">Oldest First</label></div>
+              </div>
+            </fieldset>
+            <fieldset class="pt-group">
+              <legend><label><input type="checkbox" class="pt-check" checked>Color Images</label></legend>
+              <label><input type="radio" class="pt-radio" name="c" checked>8 bits</label>
+              <label><input type="radio" class="pt-radio" name="c">16 bits</label>
+              <label><input type="radio" class="pt-radio" name="c">32 bits</label>
+            </fieldset>
+          </section>
+          <section data-pane="text">
+            <div class="pt-row"><span>Style:</span>
+              <span class="pt-toggles">
+                <button type="button" class="pt-bevel" aria-pressed="true" aria-label="Bold">N</button>
+                <button type="button" class="pt-bevel" aria-pressed="mixed" aria-label="Italic"><i>C</i></button>
+                <button type="button" class="pt-bevel" aria-label="Underline"><u>S</u></button>
+              </span>
+            </div>
+            <div class="pt-row"><span>Align:</span>
+              <span class="pt-segmented">
+                <button type="button" class="pt-bevel" aria-label="Left">⇤</button>
+                <button type="button" class="pt-bevel" aria-label="Center">↔</button>
+                <button type="button" class="pt-bevel" aria-label="Right">⇥</button>
+              </span>
+            </div>
+            <fieldset class="pt-group is-secondary">
+              <legend>Options</legend>
+              <label><input type="checkbox" class="pt-check" data-mixed>Smooth text</label><br>
+              <label><input type="radio" class="pt-radio" name="m" data-mixed>Small</label>
+              <label><input type="radio" class="pt-radio" name="m">Large</label>
+            </fieldset>
+          </section>
+          <section data-pane="sound">
+            <div class="pt-row">
+              <input type="range" class="pt-slider is-vertical" value="60" aria-label="Volume">
+              <input type="range" class="pt-slider is-vertical is-plain" value="30" aria-label="Balance">
+            </div>
+            <input type="range" class="pt-slider" value="40" aria-label="Tone">
+          </section>
+        </div>
+      </div>
+      <details class="pt-disclosure">
+        <summary>Advanced Settings</summary>
+        <div class="pt-row"><span>Font:</span>
+          <span class="pt-bevel-menu"><button type="button" class="pt-bevel is-medium">Chicago</button>
+            <ul class="pt-menu-list"><li><button type="button">Chicago</button></li><li><button type="button">Geneva</button></li></ul>
+          </span>
+          <span class="pt-bevel-menu is-right" data-hold><button type="button" class="pt-bevel is-large" aria-label="Brush">✎</button>
+            <ul class="pt-menu-list"><li><button type="button">Thin</button></li><li><button type="button">Thick</button></li></ul>
+          </span>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div id="clock" class="pt-window is-dialog" style="left:470px; top:80px; width:300px" hidden>
+    <h2 class="pt-titlebar">Date and Time</h2>
+    <div class="pt-window-body pt-pad">
+      <div class="pt-row"><span>Show:</span>
+        <div class="pt-popup" data-pt-panes="parts"><button type="button" class="pt-button">Date</button>
+          <ul class="pt-menu-list">
+            <li><button type="button" data-pane="date" aria-checked="true">Date</button></li>
+            <li><button type="button" data-pane="time" aria-checked="false">Time</button></li>
+          </ul>
+        </div>
+      </div>
+      <div id="parts">
+        <div data-pane="date" class="pt-row">Date: <span class="pt-date"></span></div>
+        <div data-pane="time">
+          <div class="pt-row">Time: <span class="pt-time"></span></div>
+          <div class="pt-row">Startup: <span class="pt-time" data-value="08:30:00" data-readonly></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="find" class="pt-window is-dialog" style="left:250px; top:400px; width:300px" hidden>
+    <h2 class="pt-titlebar">Find</h2>
+    <div class="pt-window-body pt-pad">
+      <div class="pt-row"><label>Text: <input class="pt-field" value="Report"></label></div>
+      <div class="pt-row pt-end"><button type="button" class="pt-button is-default">Find</button></div>
+    </div>
+  </div>
+
+  <!-- MANUAL PIECES -->
+  <div id="shapes" class="pt-window pt-finder" style="left:60px; top:110px; width:400px" hidden>
+    <h2 class="pt-titlebar">Forms</h2>
+    <div class="pt-window-body">
+      <div class="pt-header">4 items, 493.7 MB available</div>
+      <div class="pt-scroller" data-scroll="y" style="height:130px">
+        <div>
+          <table class="pt-table is-outline is-selectable">
+            <thead><tr><th>Name</th><th>Modified</th></tr></thead>
+            <tbody>
+              <tr data-folder="open"><td>External</td><td>2026-06-14</td></tr>
+              <tr data-level="1"><td>Request</td><td>2026-06-10</td></tr>
+              <tr data-level="1" data-folder><td>Previous</td><td>2026-05-02</td></tr>
+              <tr data-level="2"><td>Draft</td><td>2026-05-01</td></tr>
+              <tr data-folder><td>Internal</td><td>2026-06-14</td></tr>
+              <tr data-level="1"><td>Memo</td><td>2026-06-13</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="connection" class="pt-window is-dialog" style="left:90px; top:150px; width:400px" hidden>
+    <h2 class="pt-titlebar">Connection</h2>
+    <div class="pt-window-body pt-pad">
+      <div class="pt-tabs is-small">
+        <div data-title="Computer" data-kind="folder">
+          <div class="pt-form">
+            <label for="conn-name">Name:</label><input id="conn-name" class="pt-field" value="My Computer">
+            <label for="conn-password">Password:</label><input id="conn-password" class="pt-field" type="password" value="example">
+            <span>Shortcut:</span><span class="pt-shortcut" data-value="Control+KeyE" data-label="Connection" data-for="sort-close"></span>
+            <span>Another shortcut:</span><span class="pt-shortcut" data-value="F5" data-label="Update"></span>
+          </div>
+          <div class="pt-choices"><label><input type="checkbox" class="pt-check" checked>Remember</label><label><input type="checkbox" class="pt-check is-x" checked>With X</label></div>
+        </div>
+        <div data-title="Notes" data-kind="doc">
+          <span class="pt-list-title">Static text:</span>
+          <p class="pt-small pt-emphasized">Small font heading</p>
+          <p class="pt-small">Explanation in the system small font.</p>
+          <p class="pt-text is-disabled">Disabled static text</p>
+        </div>
+      </div>
+      <hr class="pt-separator">
+      <div class="pt-notice"><span class="pt-alert-icon" data-kind="caution"></span><span class="pt-small">Changes take effect on restart.</span></div>
+      <button type="button" class="pt-button" data-pt-toggle="server" data-label-alt="Hide Server Settings">Show Server Settings</button>
+      <fieldset id="server" class="pt-group" hidden><legend>Server</legend><label><input type="checkbox" class="pt-check">File Sharing</label></fieldset>
+    </div>
+  </div>
+
+  <div id="misc" class="pt-window" style="left:300px; top:170px; width:360px" hidden>
+    <h2 class="pt-titlebar">Misc</h2>
+    <div class="pt-window-body pt-pad">
+      <div class="pt-toolbar">
+        <span class="pt-labeled"><span class="pt-bevel-slider"><button type="button" class="pt-bevel is-medium" aria-label="Volume"><span class="pt-glyph" data-kind="sound"></span></button><input type="range" class="pt-slider is-vertical is-plain" data-live value="60" aria-label="Volume"></span>Volume</span>
+        <span class="pt-labeled"><span class="pt-bevel-menu is-right is-large-arrow"><button type="button" class="pt-bevel is-large">Shape</button>
+          <ul class="pt-menu-list"><li><button type="button">Lasso</button></li><li><button type="button">Marquee</button></li></ul></span>Selection</span>
+        <span class="pt-separator is-vertical"></span>
+        <span class="pt-file" data-kind="doc" draggable="true"><span>Drag me</span></span>
+        <span class="pt-labeled"><button type="button" class="pt-well" data-kind="folder" data-drop aria-label="Target"></button>Target</span>
+      </div>
+      <div class="pt-scroller pt-grow" data-scroll="x" style="height:60px">
+        <div style="white-space:nowrap; background:#fff; padding:4px">Wide document to test the placard with zoom menu ·····················</div>
+        <div class="pt-popup pt-placard"><button type="button">100%</button>
+          <ul class="pt-menu-list"><li><button type="button" aria-checked="false">50%</button></li><li><button type="button" aria-checked="true">100%</button></li><li><button type="button" aria-checked="false">200%</button></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UTILITY WINDOWS -->
+  <div id="tools" class="pt-window pt-utility" style="left:12px; top:36px; width:56px" hidden>
+    <h1 class="pt-titlebar">Tools</h1>
+    <div class="pt-window-body">
+      <div class="pt-palette">
+        <button type="button" class="pt-bevel" aria-label="Select" aria-pressed="true">➚</button>
+        <button type="button" class="pt-bevel" aria-label="Pencil" aria-pressed="false">✎</button>
+        <button type="button" class="pt-bevel" aria-label="Rectangle" aria-pressed="false">▭</button>
+        <button type="button" class="pt-bevel" aria-label="Text" aria-pressed="false">A</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="side" class="pt-window pt-utility is-side" data-zoom="horizontal" data-title="Palette" style="left:80px; top:36px" hidden>
+    <div class="pt-palette">
+      <button type="button" class="pt-bevel" aria-label="Lasso">◌</button>
+      <button type="button" class="pt-bevel" aria-label="Marquee">▭</button>
+      <button type="button" class="pt-bevel" aria-label="Hand">✋</button>
+      <button type="button" class="pt-bevel" aria-label="Brush">✎</button>
+      <button type="button" class="pt-bevel" aria-label="Text">A</button>
+      <button type="button" class="pt-bevel" aria-label="Line">╱</button>
+    </div>
+  </div>
+
+  <div id="titled" class="pt-window pt-utility is-titled" data-title="Colors" style="left:130px; top:36px; width:176px" hidden>
+    <div class="pt-row">
+      <span class="pt-popup"><button type="button" class="pt-button">Lavender</button>
+        <ul class="pt-menu-list">
+          <li><button type="button" data-set-accent="" aria-checked="true">Lavender</button></li>
+          <li><button type="button" data-set-accent="blue" aria-checked="false">Blue</button></li>
+          <li><button type="button" data-set-accent="green" aria-checked="false">Green</button></li>
+          <li><button type="button" data-set-accent="red" aria-checked="false">Red</button></li>
+          <li><button type="button" data-set-accent="gold" aria-checked="false">Gold</button></li>
+          <li><button type="button" data-set-accent="gray" aria-checked="false">Gray</button></li>
+        </ul>
+      </span>
+    </div>
+    <div class="pt-row">
+      <span class="pt-popup"><button type="button" class="pt-button">Accent</button>
+        <ul class="pt-menu-list">
+          <li><button type="button" data-set-highlight="" aria-checked="true">Accent</button></li>
+          <li><button type="button" data-set-highlight="yellow" aria-checked="false">Yellow</button></li>
+          <li><button type="button" data-set-highlight="green" aria-checked="false">Green</button></li>
+          <li><button type="button" data-set-highlight="blue" aria-checked="false">Blue</button></li>
+          <li><button type="button" data-set-highlight="pink" aria-checked="false">Pink</button></li>
+          <li><button type="button" data-set-highlight="lavender" aria-checked="false">Lavender</button></li>
+          <li><button type="button" data-set-highlight="gray" aria-checked="false">Gray</button></li>
+        </ul>
+      </span>
+    </div>
+    <input type="range" class="pt-slider" value="35" aria-label="Sample">
+    <progress class="pt-progress" value="60" max="100"></progress>
+  </div>
+
+  <div id="about-help" class="pt-window pt-utility" style="left:230px; top:70px; width:300px" hidden>
+    <h1 class="pt-titlebar">About Help</h1>
+    <div class="pt-window-body">
+      <div class="pt-header">About Help</div>
+      <div data-page data-title="About Help">
+        <p>The Help menu includes:</p>
+        <p>• Balloons: to help you identify items on the screen.<br>• Help: to guide you step by step through tasks.</p>
+      </div>
+      <div data-page data-title="Balloons" hidden>
+        <p>Choose Show Balloons, then point at any control.</p>
+        <p>- End -</p>
+      </div>
+      <div class="pt-pager"></div>
+    </div>
+  </div>
+
+  <!-- CONTROL STRIP -->
+  <div class="pt-controlstrip" data-visible="3">
+    <span class="pt-bevel-menu"><button type="button" class="pt-bevel" data-kind="folder" aria-label="File Sharing"></button>
+      <ul class="pt-menu-list"><li><button type="button" disabled><i>No users connected</i></button></li><li><hr></li><li><button type="button" data-action="connection">Open Connection panel</button></li><li><hr></li><li><button type="button">Turn on File Sharing</button></li></ul></span>
+    <span class="pt-bevel-menu"><button type="button" class="pt-bevel" data-kind="sound" aria-label="Sound"></button>
+      <ul class="pt-menu-list"><li><button type="button">High</button></li><li><button type="button">Low</button></li></ul></span>
+    <span class="pt-bevel-menu"><button type="button" class="pt-bevel" data-kind="doc" aria-label="Documents"></button>
+      <ul class="pt-menu-list"><li><button type="button">Recent</button></li></ul></span>
+    <span class="pt-bevel-menu"><button type="button" class="pt-bevel" data-kind="panel" aria-label="Panels"></button>
+      <ul class="pt-menu-list"><li><button type="button" data-action="connection">Connection</button></li></ul></span>
+  </div>
+
+  <!-- DIALOGS -->
+  <dialog id="dialog-movable" class="pt-dialog is-movable" aria-labelledby="movable-title">
+    <form method="dialog">
+      <h2 id="movable-title" class="pt-dialog-title">Find</h2>
+      <label>Text: <input class="pt-field" autofocus></label>
+      <p id="movable-help" hidden><small>Type what you want to find. You can drag this dialog by its title.</small></p>
+      <div class="pt-dialog-actions">
+        <button type="button" class="pt-help" aria-label="Help" aria-controls="movable-help" data-pt-toggle="movable-help">?</button>
+        <button class="pt-button" value="cancel">Cancel</button>
+        <button class="pt-button is-default">Find</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="alert-stop" class="pt-dialog" role="alertdialog" aria-describedby="alert-stop-text">
+    <form method="dialog">
+      <div class="pt-alert-body">
+        <span class="pt-alert-icon" data-kind="stop" aria-hidden="true"></span>
+        <p id="alert-stop-text"><strong>The operation could not be completed.</strong><br><small>The item is in use.</small></p>
+      </div>
+      <div class="pt-dialog-actions"><button class="pt-button is-default" autofocus>OK</button></div>
+    </form>
+  </dialog>
+  <dialog id="alert-caution" class="pt-dialog" role="alertdialog" aria-describedby="alert-caution-text">
+    <form method="dialog">
+      <div class="pt-alert-body">
+        <span class="pt-alert-icon" data-kind="caution" aria-hidden="true"></span>
+        <p id="alert-caution-text"><strong>Are you sure you want to continue?</strong><br><small>This action cannot be undone.</small></p>
+      </div>
+      <div class="pt-dialog-actions">
+        <button class="pt-button">Cancel</button>
+        <button class="pt-button is-default" autofocus>OK</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="alert-note" class="pt-dialog" role="alertdialog" aria-describedby="alert-note-text">
+    <form method="dialog">
+      <div class="pt-alert-body">
+        <span class="pt-alert-icon" data-kind="note" aria-hidden="true"></span>
+        <p id="alert-note-text">The task finished successfully.</p>
+      </div>
+      <div class="pt-dialog-actions"><button class="pt-button is-default" autofocus>OK</button></div>
+    </form>
+  </dialog>
+  <dialog id="about-platinum" class="pt-dialog">
+    <form method="dialog">
+      <div class="pt-alert-body"><span class="pt-alert-icon" data-kind="note" aria-hidden="true"></span>
+        <div><strong>Platinum UI</strong><p class="pt-small">Mac OS 8 style components for the web. Every component on one desktop.</p></div></div>
+      <div class="pt-dialog-actions"><button class="pt-button is-default" autofocus>OK</button></div>
+    </form>
+  </dialog>
+  <dialog id="dialog-modal" class="pt-dialog is-movable" aria-label="Connection Options" style="--pt-content-width:402px">
+    <form method="dialog">
+      <div class="pt-dialog-title"></div>
+      <div class="pt-tabs">
+        <div data-title="Protocol" style="height:196px; padding:14px 20px">
+          <div class="pt-choices is-column" style="gap:12px">
+            <label><input type="checkbox" class="pt-check">Correct errors and compress in the modem</label>
+            <label><input type="checkbox" class="pt-check">Compress TCP headers</label>
+            <label><input type="checkbox" class="pt-check" checked>Connect to a command server:</label>
+          </div>
+          <div class="pt-choices is-column is-indented" style="gap:8px; margin-top:8px">
+            <label><input type="radio" class="pt-radio" name="guion">Use Terminal window</label>
+            <div class="pt-buttons">
+              <label><input type="radio" class="pt-radio" name="guion" checked>Use script</label>
+              <button type="button" class="pt-button">Import…</button>
+              <button type="button" class="pt-button" disabled>Export…</button>
+            </div>
+          </div>
+        </div>
+        <div data-title="Connection">Connection options.</div>
+        <div data-title="Dialing">Dialing options.</div>
+      </div>
+      <div class="pt-dialog-actions">
+        <button class="pt-button" value="cancel">Cancel</button>
+        <button class="pt-button is-default" autofocus>OK</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dialog-fixed" class="pt-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title">Save this document as:</h2>
+      <input class="pt-field" aria-labelledby="dialog-title" value="Untitled" style="box-sizing:border-box; width:100%" autofocus>
+      <div class="pt-dialog-actions">
+        <button class="pt-button" value="cancel">Cancel</button>
+        <button class="pt-button is-default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- CONTEXT MENUS -->
+  <ul id="context-icon" class="pt-menu-list pt-context" hidden>
+    <li><button type="button" data-action="help">Help</button></li>
+    <li><hr></li>
+    <li><button type="button" data-action="open">Open</button></li>
+  </ul>
+  <ul id="context-desktop" class="pt-menu-list pt-context" hidden>
+    <li><button type="button" data-action="balloons">Help</button></li>
+    <li><hr></li>
+    <li class="pt-submenu"><button type="button">Open Window</button>
+      <ul class="pt-menu-list">
+        <li><button type="button" data-action="controls">Controls</button></li>
+        <li><button type="button" data-action="finder">Disk</button></li>
+        <li><button type="button" data-action="extras">More Components</button></li>
+        <li><button type="button" data-action="appearance">Appearance</button></li>
+        <li><button type="button" data-action="clock">Date and Time</button></li>
+        <li><button type="button" data-action="connection">Connection</button></li>
+        <li><button type="button" data-action="tools">Tools</button></li>
+      </ul>
+    </li>
+    <li><button type="button" data-action="open-all">Open All Windows</button></li>
+  </ul>
+
+  <script src="../dist/platinum.js"></script>
+  <script>
+    // page-only commands: they are not part of the library
+    class AllDemo {
+      constructor() {
+        this.root = document.documentElement;
+        document.addEventListener("pt-select", this);
+        document.addEventListener("click", this);
+      }
+
+      handleEvent(event) {
+        if (event.type === "click") return this.mirrorChoices(event);
+        switch (event.detail) {
+          case "open-all": this.openAll(); break;
+          case "docs": location.href = "../docs/index.html"; break;
+          case "zoomrects": this.toggleZoom(event.target.closest("[data-action]")); break;
+          case "controlstrip": this.toggleStrip(event.target.closest("[data-action]")); break;
+        }
+      }
+
+      openAll() {
+        const hidden = document.querySelectorAll(".pt-window[hidden]");
+        let step = 0;
+        for (const win of hidden) {
+          if (win.dataset.keep !== undefined) continue;
+          setTimeout(() => Platinum.open(win.id), step++ * 90);
+        }
+      }
+
+      toggleZoom(item) {
+        const on = this.root.dataset.ptZoomrects === "false";
+        this.root.dataset.ptZoomrects = String(on);
+        item?.setAttribute("aria-checked", String(on));
+      }
+
+      toggleStrip(item) {
+        const strip = document.querySelector(".pt-controlstrip");
+        strip.hidden = !strip.hidden;
+        item?.setAttribute("aria-checked", String(!strip.hidden));
+      }
+
+      // keeps the check marks of the Options menu in step with the choice
+      mirrorChoices(event) {
+        for (const [attr, key] of [["setAccent", "data-set-accent"], ["setHighlight", "data-set-highlight"]]) {
+          const item = event.target.closest(`[${key}]`);
+          if (!item) continue;
+          for (const other of document.querySelectorAll(`[${key}]`)) {
+            other.setAttribute("aria-checked", String(other.dataset[attr] === item.dataset[attr]));
+          }
+        }
+      }
+    }
+    new AllDemo();
+  </script>
+</body>
+</html>

@@ -36,6 +36,7 @@
     main section > p code, main section > ul code, #section-start code { padding: 1px 4px; background: #f4f4f5; border-radius: 4px; }
     .doc-demo { margin: 0; padding: 20px 16px; background: #ddd; border: 1px solid #c9c9cc; border-radius: 8px 8px 0 0; }
     .doc-demo > p:only-child { margin: 0; }
+    .doc-demo.doc-stage { position: relative; height: 220px; overflow: hidden; }
     .doc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
     .doc-swatch { display: flex; align-items: flex-end; height: 72px; padding: 4px; border: 1px solid #888; border-radius: 4px; image-rendering: pixelated; font-size: 0; }
     .doc-swatch::after { content: attr(title); padding: 1px 6px; border-radius: 3px; background: #fff; color: #111; font: 600 12px/1.4 system-ui, sans-serif; }
@@ -93,6 +94,8 @@
           <h2>Windows and dialogs</h2>
           <ul>
             <li><a href="#section-window">Window</a></li>
+            <li><a href="#section-utility">Utility windows</a></li>
+            <li><a href="#section-settings">Expanding windows</a></li>
             <li><a href="#section-modeless">Modeless dialog and disclosure triangle</a></li>
             <li><a href="#section-dialogs">Dialogs and alerts</a></li>
             <li><a href="#section-palettes">Palettes and control strip</a></li>
@@ -109,10 +112,7 @@
           </ul>
           <h2>Examples</h2>
           <ul>
-            <li><a href="../examples/starter.html" data-external>Basic page</a></li>
-            <li><a href="../examples/desktop.html" data-external>Desktop</a></li>
-            <li><a href="../examples/control-panel.html" data-external>Control panels</a></li>
-            <li><a href="../examples/extras.html" data-external>Manual pieces</a></li>
+            <li><a href="../examples/all.html" data-external>All components</a></li>
           </ul>
           <p class="doc-empty" hidden>No results.</p>
         </div>
@@ -127,7 +127,7 @@
 
 &lt;body class="pt">  &lt;!-- or "pt-desktop" for a desktop --></pre>
       <p>Each topic shows a <strong>preview</strong> and, below it, the <strong>code</strong> that produces it.</p>
-      <p>Complete examples: <a href="../examples/starter.html">basic page</a>, <a href="../examples/desktop.html">desktop</a>, <a href="../examples/control-panel.html">control panels</a> and <a href="../examples/extras.html">the rest of the manual pieces</a>.</p>
+      <p>Complete example: <a href="../examples/all.html">all components on one desktop</a>.</p>
     </section>
     <section id="section-layout">
       <h2>Layout and text</h2>
@@ -186,7 +186,7 @@
 
     <section id="section-accent">
       <h2>Accent colors</h2>
-      <p><code>data-set-accent</code> changes the color; you can also set <code>data-pt-accent="green"</code> on <code>&lt;html></code>. Values: <code>blue</code>, <code>green</code>, <code>red</code>, <code>gold</code>, <code>gray</code> and empty (lavender).</p>
+      <p><code>data-set-accent</code> changes the color; you can also set <code>data-pt-accent="green"</code> on <code>&lt;html></code>. Values: <code>blue</code>, <code>green</code>, <code>red</code>, <code>gold</code>, <code>gray</code> and empty (lavender, the default).</p>
       <div class="doc-demo pt">
 <div class="pt-buttons">
   <button type="button" class="pt-button" data-set-accent="">Lavender</button>
@@ -375,10 +375,125 @@
     <section id="section-window">
       <h2>Window</h2>
       <p>The title and the content are enough. On a regular page the boxes are requested with <code>data-close</code> and <code>data-shade</code>.</p>
+      <h3>Minimal</h3>
+      <div class="doc-demo pt">
+<div class="pt-window">
+  <h2 class="pt-titlebar">My window</h2>
+  <p>Window content.</p>
+</div>
+      </div>
+
+      <h3>With boxes</h3>
       <div class="doc-demo pt">
 <div class="pt-window" data-close data-shade>
   <h2 class="pt-titlebar">My window</h2>
   <p>Window content.</p>
+</div>
+      </div>
+
+      <h3>On a desktop</h3>
+      <p>Inside a <code>pt-desktop</code> the windows can be dragged and come with the close, zoom and collapse boxes. Only one is active (strong title bar, striped); the others are inactive, and clicking one activates it. <code>data-resize</code> adds the size box, <code>data-zoom="vertical"</code> or <code>"horizontal"</code> makes the zoom box work in one direction, and the class <code>is-shaded</code> starts the window collapsed (also by double-clicking the title). <code>data-close="false"</code>, <code>data-zoom="false"</code> or <code>data-shade="false"</code> remove a box.</p>
+      <div class="doc-demo doc-stage pt pt-desktop" style="height:270px">
+<div class="pt-window" data-resize style="left:12px; top:12px; width:210px">
+  <h2 class="pt-titlebar">Active, resizable</h2>
+  <p>Drag the size box at the bottom right corner.</p>
+</div>
+<div class="pt-window" data-zoom="horizontal" style="left:240px; top:48px; width:200px">
+  <h2 class="pt-titlebar">Inactive</h2>
+  <p>Zooms only in width.</p>
+</div>
+<div class="pt-window is-shaded" style="left:460px; top:12px; width:200px">
+  <h2 class="pt-titlebar">Collapsed</h2>
+  <p>Hidden until it is expanded.</p>
+</div>
+<div class="pt-window" data-close="false" data-zoom="false" data-shade="false" style="left:12px; top:160px; width:210px">
+  <h2 class="pt-titlebar">Without boxes</h2>
+  <p>Only a title bar.</p>
+</div>
+      </div>
+    </section>
+
+    <section id="section-utility">
+      <h2>Utility windows</h2>
+      <p>Utility windows are palettes that float over the documents (figures 5-4 and 5-8). They are placed inside a desktop (<code>pt-desktop</code>), where they can be dragged. The variants share the class <code>pt-utility</code>.</p>
+
+      <h3>Standard</h3>
+      <p>A thin striped bar with the close, zoom and collapse boxes; the title is not shown.</p>
+      <div class="doc-demo doc-stage pt pt-desktop">
+<div class="pt-window pt-utility" style="left:16px; top:12px; width:62px" data-close data-shade>
+  <h1 class="pt-titlebar">Tools</h1>
+  <div class="pt-window-body">
+    <div class="pt-palette">
+      <button type="button" class="pt-bevel" aria-label="Select" aria-pressed="true">&#10138;</button>
+      <button type="button" class="pt-bevel" aria-label="Pencil" aria-pressed="false">&#9998;</button>
+      <button type="button" class="pt-bevel" aria-label="Rectangle" aria-pressed="false">&#9645;</button>
+      <button type="button" class="pt-bevel" aria-label="Text" aria-pressed="false">A</button>
+    </div>
+  </div>
+</div>
+      </div>
+
+      <h3>With title</h3>
+      <p><code>is-titled</code> shows the title, taken from <code>data-title</code>.</p>
+      <div class="doc-demo doc-stage pt pt-desktop">
+<div class="pt-window pt-utility is-titled" data-title="Colors" style="left:16px; top:12px; width:180px" data-close data-shade>
+  <div class="pt-row">
+    <label><input type="checkbox" class="pt-check" checked>Show grid</label>
+  </div>
+  <div class="pt-row">
+    <label><input type="checkbox" class="pt-check">Snap to grid</label>
+  </div>
+</div>
+      </div>
+
+      <h3>Side bar</h3>
+      <p><code>is-side</code> puts the bar on the left; <code>data-zoom="horizontal"</code> lets the zoom box switch between one and two columns.</p>
+      <div class="doc-demo doc-stage pt pt-desktop">
+<div class="pt-window pt-utility is-side" data-zoom="horizontal" data-title="Tools" style="left:16px; top:12px">
+  <div class="pt-palette">
+    <button type="button" class="pt-bevel" aria-label="Select" aria-pressed="true">&#10138;</button>
+    <button type="button" class="pt-bevel" aria-label="Pencil" aria-pressed="false">&#9998;</button>
+    <button type="button" class="pt-bevel" aria-label="Rectangle" aria-pressed="false">&#9645;</button>
+    <button type="button" class="pt-bevel" aria-label="Text" aria-pressed="false">A</button>
+  </div>
+</div>
+      </div>
+
+      <h3>With header and pages</h3>
+      <p>As in figure 5-4: a header, pages marked with <code>data-page</code> and a <code>pt-pager</code> at the bottom. The arrows switch the page and <code>data-title</code> sets the header.</p>
+      <div class="doc-demo doc-stage pt pt-desktop">
+<div class="pt-window pt-utility" style="left:16px; top:12px; width:300px" data-close data-shade>
+  <h1 class="pt-titlebar">About Help</h1>
+  <div class="pt-window-body">
+    <div class="pt-header">About Help</div>
+    <div data-page data-title="About Help">
+      <p>The Help menu includes:</p>
+      <p>&bull; Balloons: to help you identify items on the screen.<br>&bull; Help: to guide you step by step through tasks.</p>
+    </div>
+    <div data-page data-title="Balloons" hidden>
+      <p>Choose Show Balloons, then point at any control.</p>
+      <p>- End -</p>
+    </div>
+    <div class="pt-pager"></div>
+  </div>
+</div>
+      </div>
+    </section>
+
+    <section id="section-settings">
+      <h2>Expanding windows</h2>
+      <p>A disclosure triangle can expand the window downward to show more choices (figures 6-5 and 6-6). Its label can change while it is open with <code>data-label-open</code>. For the version with a push button see <code>data-pt-toggle</code> with <code>data-label-alt</code> in <a href="../examples/all.html">all.html</a>.</p>
+      <div class="doc-demo pt">
+<div class="pt-window" data-close>
+  <h2 class="pt-titlebar">Extensions</h2>
+  <div class="pt-window-body pt-pad">
+    <p>Selected set: My Settings</p>
+    <div class="pt-notice"><span class="pt-alert-icon" data-kind="caution"></span><span class="pt-small">Changes take effect on restart.</span></div>
+    <details class="pt-disclosure">
+      <summary data-label-open="Hide Item Information">Show Item Information</summary>
+      <p class="pt-small">Kind: Control Panel</p>
+    </details>
+  </div>
 </div>
       </div>
     </section>
@@ -423,12 +538,23 @@
       <h2>Palettes and control strip</h2>
       <ul>
         <li><code>pt-utility is-side</code>: title bar on the left; <code>is-titled</code> shows the title. They are used on a desktop.</li>
+        <li><code>pt-utility</code> with <code>pt-header</code>, <code>data-page</code> children and a <code>pt-pager</code>: utility window with pages (figure 5-4). The arrows switch the pages and <code>data-title</code> sets the header.</li>
         <li><code>pt-controlstrip</code>: control strip, fixed at the bottom left.</li>
         <li><code>data-visible</code>: modules visible at once; the arrows scroll the rest.</li>
       </ul>
-      <p>You can try them in <a href="../examples/extras.html">extras.html</a>.</p>
+      <p>You can try them in <a href="../examples/all.html">all.html</a>.</p>
       <pre class="doc-code">&lt;div class="pt-window pt-utility is-side" data-zoom="horizontal" data-title="Tools">
   &lt;div class="pt-palette">&lt;button type="button" class="pt-bevel">A&lt;/button>&lt;/div>
+&lt;/div>
+
+&lt;div class="pt-window pt-utility">
+  &lt;h1 class="pt-titlebar">About Help&lt;/h1>
+  &lt;div class="pt-window-body">
+    &lt;div class="pt-header">About Help&lt;/div>
+    &lt;div data-page data-title="About Help">First page.&lt;/div>
+    &lt;div data-page data-title="Balloons" hidden>Second page.&lt;/div>
+    &lt;div class="pt-pager">&lt;/div>
+  &lt;/div>
 &lt;/div>
 
 &lt;div class="pt-controlstrip">
